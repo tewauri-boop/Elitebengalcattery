@@ -1,15 +1,28 @@
 import Link from 'next/link';
-import { SITE, FAQ, CONTACT } from '@/src/config/site.js';
+import { SITE, SEO, FAQ, CONTACT } from '@/src/config/site.js';
 import JsonLd from '@/components/JsonLd';
-import { MessageSquare, ArrowRight, ShieldCheck } from 'lucide-react';
+import FaqAccordion from '@/components/FaqAccordion';
+import { MessageSquare } from 'lucide-react';
 
 export const metadata = {
-  title: 'Adoption FAQ & Health Warranty | Elite Bengal Cattery',
-  description: 'Answers to frequently asked questions regarding Bengal kitten adoptions, in-cabin flight delivery, 2-year genetic health warranty, and care requirements.',
+  title: 'How to Adopt a Bengal Cat & Price FAQ',
+  description:
+    'Learn how to adopt a Bengal cat, check transparent Bengal cats price ($700–$2,000), health guarantees, and Bengal kittens near me delivery across the USA.',
+  keywords: [...SEO.primaryKeywords, ...SEO.usaKeywords],
   openGraph: {
-    title: 'Adoption FAQ & Health Warranty | Elite Bengal Cattery',
-    description: 'Answers to frequently asked questions regarding Bengal kitten adoptions, in-cabin flight delivery, 2-year genetic health warranty, and care requirements.',
+    title: 'How to Adopt a Bengal Cat & Price FAQ | Elite Bengal Cattery',
+    description:
+      'Learn how to adopt a Bengal cat, check transparent Bengal cats price ($700–$2,000), health guarantees, and Bengal kittens near me delivery across the USA.',
     url: `https://${SITE.domain}/faq/`,
+    locale: 'en_US',
+    images: [{ url: '/images/bengal_hero_kittens.jpg' }],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'How to Adopt a Bengal Cat & Price FAQ | Elite Bengal Cattery',
+    description:
+      'Answers on how to adopt a Bengal cat, Bengal cats price ($700–$2,000), Snow Bengal cats, and 50-state US delivery.',
+    images: ['/images/bengal_hero_kittens.jpg'],
   },
   alternates: {
     canonical: `https://${SITE.domain}/faq/`,
@@ -68,35 +81,18 @@ export default function FAQPage() {
         {/* Page Header: EXACTLY ONE H1 */}
         <div className="text-center max-w-2xl mx-auto space-y-3">
           <span className="text-xs uppercase font-bold tracking-widest text-[#8B5A2B]">
-            Clear & Transparent Guidance
+            Clear & Transparent USA Adoption Guidance
           </span>
           <h1 className="font-serif text-3xl sm:text-5xl font-bold text-[#1E1B18] tracking-tight">
-            Frequently Asked Questions
+            How to Adopt a Bengal Cat & FAQ
           </h1>
           <p className="text-sm sm:text-base text-gray-600">
-            Everything you need to know about reserving an Elite Bengal kitten, health testing, flight courier delivery, and our 2-year congenital guarantee.
+            Click any question below to reveal answers on Bengal cats price ($700–$2,000), reserving Bengal kittens near me across the USA, genetic testing, and our 2-year health guarantee.
           </p>
         </div>
 
-        {/* Questions List (40-60 words answers) */}
-        <div className="space-y-6">
-          {FAQ.map((item, index) => (
-            <div
-              key={index}
-              className="bg-white rounded-2xl p-6 sm:p-8 border border-[#E6E0D6] shadow-sm hover:border-[#8B5A2B]/40 transition-colors space-y-3"
-            >
-              <h2 className="font-serif text-lg font-bold text-[#1E1B18] flex items-start gap-3">
-                <span className="text-sm font-sans font-bold text-[#8B5A2B] bg-[#FAF7F2] border border-[#E6E0D6] px-2.5 py-0.5 rounded-md shrink-0 mt-0.5">
-                  Q{index + 1}
-                </span>
-                <span>{item.question}</span>
-              </h2>
-              <p className="text-sm sm:text-base text-gray-600 leading-relaxed pl-10">
-                {item.answer}
-              </p>
-            </div>
-          ))}
-        </div>
+        {/* Interactive Questions Accordion (answers reveal on click) */}
+        <FaqAccordion items={FAQ} variant="white" showNumbers />
 
         {/* Live Support Help Box */}
         <div className="bg-[#141210] text-white p-8 rounded-3xl border border-[#292420] flex flex-col md:flex-row items-center justify-between gap-6">

@@ -1,17 +1,28 @@
 import Link from 'next/link';
-import { SITE, CONTACT, BRAND } from '@/src/config/site.js';
+import { SITE, SEO, CONTACT, BRAND } from '@/src/config/site.js';
 import SmartImage from '@/components/SmartImage';
 import JsonLd from '@/components/JsonLd';
 import { ShieldCheck, Award, Heart, Sparkles, Truck, CheckCircle2, ArrowRight } from 'lucide-react';
 
 export const metadata = {
-  title: 'About Our Cattery — Ethical Bengal Breeder in North Carolina',
-  description: 'Learn about Elite Bengal Cattery, our 2019 founding in North Carolina, TICA ethical standards, comprehensive genetic testing, and home-raised nursery philosophy.',
+  title: 'USA Bengal Cats Breeder — About Us',
+  description:
+    'Meet our TICA-registered USA Bengal cats breeder in North Carolina. Ethical home-raised Bengals for sale, DNA-tested parents & 50-state nanny delivery.',
+  keywords: [...SEO.primaryKeywords, ...SEO.usaKeywords],
   openGraph: {
-    title: 'About Our Cattery — Ethical Bengal Breeder in North Carolina',
-    description: 'Learn about Elite Bengal Cattery, our 2019 founding in North Carolina, TICA ethical standards, comprehensive genetic testing, and home-raised nursery philosophy.',
+    title: 'USA Bengal Cats Breeder — About Us | Elite Bengal Cattery',
+    description:
+      'Meet our TICA-registered USA Bengal cats breeder in North Carolina. Ethical home-raised Bengals for sale, DNA-tested parents & 50-state nanny delivery.',
     url: `https://${SITE.domain}/about/`,
-    images: [{ url: 'https://images.unsplash.com/photo-1543852786-1cf6624b9987?auto=format&fit=crop&w=1200&q=80' }],
+    locale: 'en_US',
+    images: [{ url: '/images/health-guarantee-kitten.jpg' }],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'USA Bengal Cats Breeder — About Us | Elite Bengal Cattery',
+    description:
+      'Ethical TICA Bengal cats breeder in North Carolina offering DNA-tested Bengal cats and kittens for sale ($700–$2,000) across the USA.',
+    images: ['/images/health-guarantee-kitten.jpg'],
   },
   alternates: {
     canonical: `https://${SITE.domain}/about/`,
@@ -25,10 +36,11 @@ export default function AboutPage() {
   const aboutSchema = [
     {
       '@context': 'https://schema.org',
-      '@type': ['AboutPage', 'Organization'],
+      '@type': ['AboutPage', 'LocalBusiness', 'Organization'],
       '@id': `https://${SITE.domain}/about/#organization`,
       name: SITE.name,
       description: BRAND.description,
+      image: `https://${SITE.domain}/images/health-guarantee-kitten.jpg`,
       foundingDate: BRAND.foundingYear,
       foundingLocation: {
         '@type': 'Place',
@@ -36,17 +48,24 @@ export default function AboutPage() {
       },
       address: {
         '@type': 'PostalAddress',
-        addressRegion: 'North Carolina',
+        addressLocality: 'Raleigh',
+        addressRegion: 'NC',
         addressCountry: 'US',
       },
       url: `https://${SITE.domain}/about/`,
       email: CONTACT.email,
       telephone: CONTACT.phone,
       sameAs: BRAND.sameAs,
-      areaServed: ['United States'],
+      keywords: [...SEO.primaryKeywords, ...SEO.usaKeywords].join(', '),
+      areaServed: [
+        { '@type': 'Country', name: 'United States' },
+        ...SEO.usMetroAreas.map((city) => ({ '@type': 'Place', name: `${city}, USA` })),
+      ],
       knowsAbout: [
-        'Bengal Cat Breed Standards',
-        'Ethical Feline Husbandry',
+        'Bengal Cats Breeder',
+        'Bengal Cats and Kittens for Sale',
+        'Snow Bengal Cats',
+        'How to Adopt a Bengal Cat',
         'Feline HCM Echocardiogram Screening',
         'Early Neurological Stimulation in Kittens',
         'TICA Show Conformation',
@@ -87,13 +106,13 @@ export default function AboutPage() {
         {/* Section Header: EXACTLY ONE H1 */}
         <div className="text-center max-w-3xl mx-auto space-y-4">
           <span className="text-xs uppercase font-bold tracking-widest text-[#8B5A2B]">
-            Preserving Wild Heritage & Gentle Temperament
+            TICA Registered USA Bengal Cats Breeder
           </span>
           <h1 className="font-serif text-3xl sm:text-5xl font-bold text-[#1E1B18] tracking-tight">
             About Elite Bengal Cattery
           </h1>
           <p className="text-base sm:text-lg text-gray-600 leading-relaxed">
-            Founded in 2019 in North Carolina, Elite Bengal Cattery is dedicated to raising exceptional domestic Bengal cats distinguished by high-contrast rosettes, glittered silk coats, and an affectionate, family-centered disposition.
+            Founded in 2019 in North Carolina, Elite Bengal Cattery is an ethical Bengal cats breeder raising purebred Brown Rosetted, Silver, and Snow Bengal cats for loving families across all 50 US states.
           </p>
         </div>
 

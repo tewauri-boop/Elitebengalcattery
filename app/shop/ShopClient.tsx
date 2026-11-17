@@ -24,6 +24,7 @@ interface Product {
   images: string[];
   colorPattern: string;
   gender: string;
+  dob: string;
 }
 
 export default function ShopClient({
@@ -68,13 +69,13 @@ export default function ShopClient({
         {/* Header: EXACTLY ONE H1 */}
         <div className="mb-10 text-center max-w-2xl mx-auto">
           <span className="text-xs uppercase font-bold tracking-widest text-[#8B5A2B]">
-            TICA Registered Litters
+            TICA Registered Bengal Cats Breeder • $700–$2,000 USD
           </span>
           <h1 className="font-serif text-3xl sm:text-5xl font-bold text-[#1E1B18] mt-2 mb-3">
-            Available Purebred Bengal Kittens
+            Bengal Cats and Kittens for Sale
           </h1>
           <p className="text-sm text-gray-600">
-            Each kitten comes with complete veterinary records, microchip, 2-year genetic warranty, and nationwide white-glove flight courier delivery.
+            Browse purebred Bengals for sale including Snow Bengal cats, Brown Rosetted, and Silver litters. Each kitten includes TICA papers, a 2-year genetic warranty, and free 50-state US near-me flight delivery.
           </p>
         </div>
 
@@ -153,9 +154,9 @@ export default function ShopClient({
                 <div className="space-y-2">
                   <div className="flex items-center justify-between text-[11px] text-gray-500">
                     <span className="uppercase tracking-wider text-[#8B5A2B] font-semibold">
-                      {kitten.gender}
+                      {kitten.gender} • {kitten.dob}
                     </span>
-                    <span>{kitten.colorPattern}</span>
+                    <span className="truncate max-w-[55%] text-right">{kitten.colorPattern}</span>
                   </div>
 
                   <h2 className="font-serif text-base font-bold text-[#1E1B18] group-hover:text-[#8B5A2B] transition-colors">
@@ -164,7 +165,7 @@ export default function ShopClient({
                     </Link>
                   </h2>
 
-                  <p className="text-xs text-gray-500 line-clamp-2 leading-relaxed">
+                  <p className="text-xs text-gray-500 line-clamp-3 leading-relaxed">
                     {kitten.shortDescription}
                   </p>
                 </div>

@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import './globals.css';
-import { SITE, BRAND } from '@/src/config/site.js';
+import { SITE, SEO } from '@/src/config/site.js';
 import AnnouncementBar from '@/components/AnnouncementBar';
 import Nav from '@/components/Nav';
 import Footer from '@/components/Footer';
@@ -11,37 +11,55 @@ import { CartProvider } from '@/components/CartContext';
 export const metadata: Metadata = {
   metadataBase: new URL(`https://${SITE.domain}`),
   title: {
-    default: `${SITE.name} — Purebred Bengal Kittens for Sale`,
+    default: 'Bengal Cats and Kittens for Sale | Elite Bengal Cattery',
     template: `%s | ${SITE.name}`,
   },
-  description: `${SITE.name} offers ethically bred, purebred Bengal kittens in North Carolina with wild rosettes, certified genetic clearances, and nationwide white-glove delivery.`,
+  description:
+    'Buy purebred Bengal cats and kittens for sale from a TICA-registered USA Bengal cats breeder. Snow Bengal cats, $700–$2,000 prices & US delivery.',
+  keywords: [...SEO.primaryKeywords, ...SEO.usaKeywords],
+  authors: [{ name: SITE.name, url: `https://${SITE.domain}/` }],
+  creator: SITE.name,
+  publisher: SITE.name,
   openGraph: {
     type: 'website',
+    locale: 'en_US',
     siteName: SITE.name,
-    title: `${SITE.name} — Purebred Bengal Kittens for Sale`,
-    description: `${SITE.name} specializes in champion bloodline Bengal kittens with striking rosettes and certified DNA clearances. Nationwide courier included.`,
+    title: 'Bengal Cats and Kittens for Sale | Elite Bengal Cattery',
+    description:
+      'Explore purebred Bengals for sale & Bengal cats for adoption ($700–$2,000). TICA Bengal cats breeder offering Snow Bengal cats & US near-me delivery.',
     url: `https://${SITE.domain}/`,
     images: [
       {
-        url: 'https://images.unsplash.com/photo-1513360309081-38f0762daed1?auto=format&fit=crop&w=1200&q=80',
+        url: '/images/bengal_hero_kittens.jpg',
         width: 1200,
         height: 800,
-        alt: 'Elite Bengal Kittens with Vivid Rosettes',
+        alt: 'Elite Bengal Cats and Kittens for Sale with Vivid Rosettes',
       },
     ],
   },
   twitter: {
     card: 'summary_large_image',
-    title: `${SITE.name} — Purebred Bengal Kittens`,
-    description: `${SITE.name} specializes in champion bloodline Bengal kittens with striking rosettes and certified DNA clearances.`,
-    images: ['https://images.unsplash.com/photo-1513360309081-38f0762daed1?auto=format&fit=crop&w=1200&q=80'],
+    title: 'Bengal Cats and Kittens for Sale | Elite Bengal Cattery',
+    description:
+      'Buy a Bengal cat from a trusted USA Bengal cats breeder. Snow Bengal cats, Brown Rosetted & Silver kittens ($700–$2,000) with US flight delivery.',
+    images: ['/images/bengal_hero_kittens.jpg'],
   },
   alternates: {
     canonical: `https://${SITE.domain}/`,
+    languages: {
+      'en-US': `https://${SITE.domain}/`,
+    },
   },
   robots: {
     index: true,
     follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      'max-video-preview': -1,
+      'max-image-preview': 'large',
+      'max-snippet': -1,
+    },
   },
   verification: {
     google: SITE.gscVerification || undefined,
@@ -53,6 +71,10 @@ export const metadata: Metadata = {
   },
   other: {
     'og:updated_time': new Date().toISOString(),
+    'geo.region': 'US-NC',
+    'geo.placename': 'North Carolina, United States',
+    'geo.position': '35.7796;-78.6382',
+    ICBM: '35.7796, -78.6382',
   },
 };
 

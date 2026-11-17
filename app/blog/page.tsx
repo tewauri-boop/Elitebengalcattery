@@ -1,16 +1,28 @@
 import Link from 'next/link';
-import { SITE, POSTS } from '@/src/config/site.js';
+import { SITE, SEO, POSTS } from '@/src/config/site.js';
 import SmartImage from '@/components/SmartImage';
 import JsonLd from '@/components/JsonLd';
 import { Calendar, Clock, ArrowRight, BookOpen } from 'lucide-react';
 
 export const metadata = {
-  title: 'Bengal Cat Care & Genetics Guides | Elite Bengal Cattery',
-  description: 'In-depth educational articles covering Bengal cat genetics, wild rosetting, kitten nutrition, environmental enrichment, and health test interpretations.',
+  title: 'Bengal Care, Prices & Adoption Guides',
+  description:
+    'Read expert USA guides on how to adopt a Bengal cat, Bengal cats price ranges, Snow Bengal cats genetics, nutrition, and ethical breeder standards.',
+  keywords: [...SEO.primaryKeywords, ...SEO.usaKeywords],
   openGraph: {
-    title: 'Bengal Cat Care & Genetics Guides | Elite Bengal Cattery',
-    description: 'In-depth educational articles covering Bengal cat genetics, wild rosetting, kitten nutrition, environmental enrichment, and health test interpretations.',
+    title: 'Bengal Care, Prices & Adoption Guides | Elite Bengal Cattery',
+    description:
+      'Read expert USA guides on how to adopt a Bengal cat, Bengal cats price ranges, Snow Bengal cats genetics, nutrition, and ethical breeder standards.',
     url: `https://${SITE.domain}/blog/`,
+    locale: 'en_US',
+    images: [{ url: '/images/bengal_hero_kittens.jpg' }],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Bengal Care, Prices & Adoption Guides | Elite Bengal Cattery',
+    description:
+      'USA buyer and care guides covering how to adopt a Bengal cat, Bengal cats price ($700–$2,000), and Snow Bengal cats genetics.',
+    images: ['/images/bengal_hero_kittens.jpg'],
   },
   alternates: {
     canonical: `https://${SITE.domain}/blog/`,
@@ -21,28 +33,47 @@ export const metadata = {
 };
 
 export default function BlogIndexPage() {
-  const breadcrumbSchema = {
-    '@context': 'https://schema.org',
-    '@type': 'BreadcrumbList',
-    itemListElement: [
-      {
-        '@type': 'ListItem',
-        position: 1,
-        name: 'Home',
-        item: `https://${SITE.domain}/`,
-      },
-      {
-        '@type': 'ListItem',
-        position: 2,
-        name: 'Blog',
-        item: `https://${SITE.domain}/blog/`,
-      },
-    ],
-  };
+  const blogIndexSchema = [
+    {
+      '@context': 'https://schema.org',
+      '@type': ['Blog', 'CollectionPage'],
+      name: 'Bengal Cat Care, Prices & Adoption Journal',
+      description:
+        'Educational guides from Elite Bengal Cattery covering how to adopt a Bengal cat in the USA, Bengal cats price tiers, Snow Bengal cats, and genetic health screening.',
+      url: `https://${SITE.domain}/blog/`,
+      inLanguage: 'en-US',
+      keywords: [...SEO.primaryKeywords, ...SEO.usaKeywords].join(', '),
+      blogPost: POSTS.map((post) => ({
+        '@type': 'BlogPosting',
+        headline: post.title,
+        description: post.excerpt,
+        datePublished: post.date,
+        url: `https://${SITE.domain}/blog/${post.slug}/`,
+      })),
+    },
+    {
+      '@context': 'https://schema.org',
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        {
+          '@type': 'ListItem',
+          position: 1,
+          name: 'Home',
+          item: `https://${SITE.domain}/`,
+        },
+        {
+          '@type': 'ListItem',
+          position: 2,
+          name: 'Blog',
+          item: `https://${SITE.domain}/blog/`,
+        },
+      ],
+    },
+  ];
 
   return (
     <main id="main" className="py-12 bg-[#FAF7F2]">
-      <JsonLd data={breadcrumbSchema} />
+      <JsonLd data={blogIndexSchema} />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
         {/* Breadcrumb Navigation */}
@@ -55,18 +86,18 @@ export default function BlogIndexPage() {
         {/* Page Header: EXACTLY ONE H1 */}
         <div className="text-center max-w-2xl mx-auto space-y-3">
           <span className="text-xs uppercase font-bold tracking-widest text-[#8B5A2B]">
-            Educational Resources
+            USA Breeder Educational Resources
           </span>
           <h1 className="font-serif text-3xl sm:text-5xl font-bold text-[#1E1B18] tracking-tight">
-            Bengal Cat Care & Genetics Journal
+            Bengal Cat Care, Prices & Adoption Guides
           </h1>
           <p className="text-sm sm:text-base text-gray-600">
-            Expert insights from our North Carolina nursery on feline genetics, rosette development, dietary needs, and home enrichment.
+            Expert insights from our North Carolina Bengal cats breeder on how to adopt a Bengal cat, transparent Bengal cats price tiers ($700–$2,000), Snow Bengal cats genetics, and home care.
           </p>
         </div>
 
         {/* Blog Posts Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
           {POSTS.map((post) => (
             <article
               key={post.slug}

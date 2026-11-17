@@ -5,7 +5,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { SITE, CONTACT, SHOP, BRAND, CATEGORIES, PRODUCTS } from '../src/config/site.js';
+import { SITE, SEO, CONTACT, SHOP, BRAND, CATEGORIES, PRODUCTS, POSTS } from '../src/config/site.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -115,7 +115,11 @@ Allow: /
 fs.writeFileSync(path.join(rootDir, 'public', 'robots.txt'), robotsTxt);
 
 // 3. Generate public/llms.txt
+const prices = PRODUCTS.map((p) => p.price);
+const minPrice = Math.min(...prices);
+const maxPrice = Math.max(...prices);
 const categoryList = CATEGORIES.map(c => `- [${c.name}](https://${domain}/shop/${c.slug}/): ${c.tagline}`).join('\n');
+const blogList = POSTS.map(p => `- [${p.title}](https://${domain}/blog/${p.slug}/): ${p.excerpt}`).join('\n');
 const llmsTxt = `# ${SITE.name}
 
 > ${SITE.tagline}
@@ -123,17 +127,24 @@ const llmsTxt = `# ${SITE.name}
 ${BRAND.description}
 
 Located in ${CONTACT.hq}. Contact via WhatsApp at ${CONTACT.whatsapp} or email at ${CONTACT.email}.
-Free white-glove pet courier delivery across the United States. 10% instant discount when reserving via cryptocurrency.
+Transparent Bengal cats price range: $${minPrice.toLocaleString()} to $${maxPrice.toLocaleString()} USD.
+Free white-glove in-cabin pet nanny flight delivery across all 50 US states (${SEO.usMetroAreas.join(', ')}). 10% instant discount when reserving via cryptocurrency.
 
-## Available Bengal Kittens
+## Primary USA Bengal Adoption & Shopping Topics
+${SEO.primaryKeywords.map((kw) => `- ${kw}`).join('\n')}
+
+## Available Bengal Kittens for Sale
 ${categoryList}
 
+## Care, Genetics & Adoption Guides
+${blogList}
+
 ## Guidance & Information
-- [About Our Cattery](https://${domain}/about/): Ethical breeding standards, genetic screening, and family nursery upbringing.
-- [Adoption FAQ](https://${domain}/faq/): Reservation steps, health warranties, air courier delivery, and care guidelines.
-- [Bengal Education Blog](https://${domain}/blog/): Comprehensive guides to Bengal nutrition, genetics, and home enrichment.
+- [About Our Cattery](https://${domain}/about/): Ethical USA Bengal cats breeder, genetic screening, and family nursery upbringing.
+- [How to Adopt a Bengal Cat & FAQ](https://${domain}/faq/): Reservation steps, Bengal cats price details ($${minPrice.toLocaleString()}–$${maxPrice.toLocaleString()}), health warranties, and air courier delivery.
+- [Bengal Education Blog](https://${domain}/blog/): Comprehensive guides to Bengal nutrition, Snow Bengal cats genetics, and home enrichment.
 - [Wholesale & Breeding Rights](https://${domain}/wholesale/): Program details and pedigree requirements for ethical catteries.
-- [Contact & Live Concierge](https://${domain}/contact/): Reach our adoption team via WhatsApp or reservation inquiries.
+- [Buy a Bengal Cat & Live Concierge](https://${domain}/contact/): Reach our adoption team via WhatsApp or reservation inquiries.
 
 ## Optional
 - [API Catalog](https://${domain}/.well-known/api-catalog): RFC 9727 linkset catalog of available endpoints.

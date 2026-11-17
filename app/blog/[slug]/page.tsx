@@ -1,9 +1,30 @@
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
-import { SITE, POSTS } from '@/src/config/site.js';
+import { SITE, SEO, POSTS } from '@/src/config/site.js';
 import SmartImage from '@/components/SmartImage';
 import JsonLd from '@/components/JsonLd';
 import { Calendar, Clock, ArrowLeft, ArrowRight, Share2, Sparkles } from 'lucide-react';
+
+const BLOG_SHORT_TITLES: Record<string, string> = {
+  'bengal-cat-care-guide-temperament-diet-environment': 'Bengal Cat Care & Nutrition Guide',
+  'understanding-bengal-colors-brown-snow-silver-charcoal': 'Snow, Silver & Charcoal Bengal Coats',
+  'ethical-bengal-breeding-health-testing-genetic-standards': 'Ethical Bengal Breeder Health Guide',
+  'how-to-adopt-a-bengal-cat-price-guide-usa': 'How to Adopt a Bengal Cat & Prices',
+};
+
+function renderFormattedText(text: string) {
+  const parts = text.split(/(\*\*[^*]+\*\*)/g);
+  return parts.map((part, idx) => {
+    if (part.startsWith('**') && part.endsWith('**')) {
+      return (
+        <strong key={idx} className="font-semibold text-[#1E1B18]">
+          {part.slice(2, -2)}
+        </strong>
+      );
+    }
+    return part;
+  });
+}
 
 export async function generateStaticParams() {
   return POSTS.map((p) => ({
@@ -17,15 +38,25 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 
   if (!post) return {};
 
+  const seoTitle = BLOG_SHORT_TITLES[post.slug] || post.title.slice(0, 36).trim();
+
   return {
-    title: `${post.title} | ${SITE.name}`,
+    title: seoTitle,
     description: post.excerpt,
+    keywords: [...SEO.primaryKeywords, ...SEO.usaKeywords],
     openGraph: {
       type: 'article',
+      locale: 'en_US',
       title: post.title,
       description: post.excerpt,
       url: `https://${SITE.domain}/blog/${post.slug}/`,
       images: [{ url: post.image }],
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title: `${seoTitle} | ${SITE.name}`,
+      description: post.excerpt,
+      images: [post.image],
     },
     alternates: {
       canonical: `https://${SITE.domain}/blog/${post.slug}/`,
@@ -44,15 +75,25 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
     notFound();
   }
 
+  const contentBlocks = post.content.split('\n\n');
+
   const blogSchema = [
     {
       '@context': 'https://schema.org',
       '@type': 'BlogPosting',
       headline: post.title,
       description: post.excerpt,
-      image: post.image,
-      datePublished: '2025-01-15T08:00:00Z',
+      image: post.image.startsWith('/') ? `https://${SITE.domain}${post.image}` : post.image,
+      datePublished: `${post.date}T08:00:00Z`,
       dateModified: new Date().toISOString(),
+      inLanguage: 'en-US',
+      keywords: [...SEO.primaryKeywords, ...SEO.usaKeywords].join(', '),
+      about: [
+        { '@type': 'Thing', name: 'Bengal Cats and Kittens for Sale' },
+        { '@type': 'Thing', name: 'How to Adopt a Bengal Cat' },
+        { '@type': 'Thing', name: 'Snow Bengal Cats' },
+        { '@type': 'Thing', name: 'Bengal Cats Breeder' },
+      ],
       author: {
         '@type': 'Organization',
         name: SITE.name,
@@ -146,49 +187,61 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
         </div>
 
         {/* Content Body */}
-        <div className="bg-white rounded-3xl p-8 sm:p-12 border border-[#E6E0D6] shadow-sm space-y-8 text-gray-700 leading-relaxed">
-          <div className="space-y-6">
-            <h2 className="font-serif text-2xl font-bold text-[#1E1B18]">
-              Understanding Bengal Breed Genetics & Health Heritage
-            </h2>
-            <p>
-              The Bengal cat breed is renowned worldwide for its extraordinary cosmetic beauty and active, inquisitive mind. Developed originally by crossing the wild Asian Leopard Cat (<em>Prionailurus bengalensis</em>) with domestic breeds like the Egyptian Mau and Abyssinian, modern fourth-generation (G4) and beyond Bengal cats maintain pure wild aesthetics while being thoroughly domestic and docile companions.
-            </p>
-            <p>
-              When evaluating a Bengal kitten, prospective parents often focus primarily on rosette definition and coat clarity. However, ethical breeding demands equal attention to underlying genetic stability. Without meticulous screening for autosomal recessive anomalies such as PK-Def and PRA-b, even visually striking lines can suffer avoidable hereditary health challenges.
-            </p>
-          </div>
+        <div className="bg-white rounded-3xl p-8 sm:p-12 border border-[#E6E0D6] shadow-sm space-y-6 text-gray-700 leading-relaxed">
+          {contentBlocks.map((block, idx) => {
+            if (block.startsWith('### ')) {
+              const lines = block.split('\n');
+              const heading = lines[0].replace(/^###\s+/, '');
+              const rest = lines.slice(1).join('\n').trim();
+              const restLines = rest ? rest.split('\n') : [];
+              const isBulletList = restLines.length > 0 && restLines.every((l) => l.trim().startsWith('- '));
+              const isOrderedList = restLines.length > 0 && restLines.every((l) => /^\d+\.\s/.test(l.trim()));
 
-          <div className="p-6 bg-[#FAF7F2] rounded-2xl border border-[#E6E0D6] space-y-3">
+              return (
+                <div key={idx} className="space-y-3 pt-2">
+                  <h2 className="font-serif text-2xl font-bold text-[#1E1B18]">
+                    {heading}
+                  </h2>
+                  {isBulletList ? (
+                    <ul className="list-disc list-inside space-y-2 text-sm sm:text-base text-gray-700">
+                      {restLines.map((line, lIdx) => (
+                        <li key={lIdx}>{renderFormattedText(line.replace(/^- /, ''))}</li>
+                      ))}
+                    </ul>
+                  ) : isOrderedList ? (
+                    <ol className="list-decimal list-inside space-y-2 text-sm sm:text-base text-gray-700">
+                      {restLines.map((line, lIdx) => (
+                        <li key={lIdx}>{renderFormattedText(line.replace(/^\d+\.\s/, ''))}</li>
+                      ))}
+                    </ol>
+                  ) : rest ? (
+                    <p>{renderFormattedText(rest)}</p>
+                  ) : null}
+                </div>
+              );
+            }
+
+            return <p key={idx}>{renderFormattedText(block)}</p>;
+          })}
+
+          <div className="p-6 bg-[#FAF7F2] rounded-2xl border border-[#E6E0D6] space-y-3 mt-4">
             <h3 className="font-serif text-lg font-bold text-[#1E1B18] flex items-center gap-2">
               <Sparkles className="w-4 h-4 text-[#8B5A2B]" />
-              Key Considerations for Bengal Parents
+              USA Bengal Buyer & Wellness Checklist
             </h3>
             <ul className="list-disc list-inside space-y-2 text-sm text-gray-600">
-              <li>Always verify two-year written health warranties covering genetic cardiac (HCM) and hereditary defects.</li>
-              <li>Provide vertical territory: Cat trees exceeding 6 feet and dedicated exercise wheels satisfy instinctual energy.</li>
-              <li>Feed high-protein, meat-first grain-free diets formulated for obligate carnivores.</li>
-              <li>Ensure TICA registration papers are provided without hidden processing surcharges.</li>
+              <li>Verify a two-year written congenital warranty plus PK-Def, PRA-b, and parent HCM screening records.</li>
+              <li>Compare transparent Bengal cats price tiers ($700–$2,000 USD) across Brown Rosetted, Silver, and Snow Bengal cats.</li>
+              <li>Provide vertical cat trees and high-protein, grain-free nutrition formulated for active Bengals.</li>
+              <li>Confirm TICA registration documentation and complimentary 50-state in-cabin flight nanny delivery.</li>
             </ul>
-          </div>
-
-          <div className="space-y-4">
-            <h2 className="font-serif text-2xl font-bold text-[#1E1B18]">
-              Environmental Enrichment & Socialization
-            </h2>
-            <p>
-              Bengals possess canine-like loyalty and an extraordinary capacity for play. Unlike low-energy lap breeds, Bengals flourish when their cognitive faculties are regularly exercised. Interactive puzzle feeders, automated feather wands, and leash training allow your Bengal to satisfy their natural curiosity in a controlled, safe setting.
-            </p>
-            <p>
-              Early neurological stimulation (ENS) performed by the breeder during weeks three through six establishes higher stress tolerance, improved cardiovascular performance, and calm responses to novel household stimuli such as vacuum cleaners, visiting guests, and family children.
-            </p>
           </div>
 
           {/* Internal Linking Box */}
           <div className="pt-6 border-t border-gray-100 flex flex-col sm:flex-row items-center justify-between gap-4">
             <div>
-              <span className="text-xs text-gray-500 uppercase tracking-wider block font-semibold">Interested in adoption?</span>
-              <span className="text-sm font-bold text-[#1E1B18]">Explore our currently available litters in North Carolina.</span>
+              <span className="text-xs text-gray-500 uppercase tracking-wider block font-semibold">Ready to Buy a Bengal Cat?</span>
+              <span className="text-sm font-bold text-[#1E1B18]">Explore our available Bengal cats and kittens for sale ($700–$2,000) with free US delivery.</span>
             </div>
             <Link
               href="/shop/"

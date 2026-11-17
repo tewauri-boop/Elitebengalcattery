@@ -19,6 +19,7 @@ interface Product {
   colorPattern: string;
   gender: string;
   dob?: string;
+  eyes?: string;
   parents?: { sire: string; dam: string };
   genetics?: { pkDef: string; praB: string; hcmStatus: string };
 }
@@ -112,8 +113,14 @@ export default function ProductClient({ kitten }: { kitten: Product }) {
       {/* Product Information */}
       <div className="space-y-6">
         <div>
-          <div className="flex items-center gap-2 text-xs uppercase tracking-wider text-[#8B5A2B] font-semibold mb-1">
+          <div className="flex flex-wrap items-center gap-2 text-xs uppercase tracking-wider text-[#8B5A2B] font-semibold mb-1">
             <span>{kitten.gender}</span>
+            {kitten.dob && (
+              <>
+                <span>•</span>
+                <span>{kitten.dob}</span>
+              </>
+            )}
             <span>•</span>
             <span>{kitten.colorPattern}</span>
           </div>
@@ -197,6 +204,20 @@ export default function ProductClient({ kitten }: { kitten: Product }) {
           </h2>
 
           <div className="grid grid-cols-2 gap-3 text-xs">
+            {kitten.dob && (
+              <div className="p-3 bg-white rounded-xl border border-[#E6E0D6]">
+                <span className="text-gray-500 block">Age Stage</span>
+                <span className="font-bold text-gray-900 mt-0.5 block">{kitten.dob}</span>
+              </div>
+            )}
+
+            {kitten.eyes && (
+              <div className="p-3 bg-white rounded-xl border border-[#E6E0D6]">
+                <span className="text-gray-500 block">Eye Color</span>
+                <span className="font-bold text-gray-900 mt-0.5 block">{kitten.eyes}</span>
+              </div>
+            )}
+
             <div className="p-3 bg-white rounded-xl border border-[#E6E0D6]">
               <span className="text-gray-500 block">Registration</span>
               <span className="font-bold text-gray-900 mt-0.5 block">TICA Litter Registered</span>

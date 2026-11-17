@@ -1,6 +1,6 @@
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
-import { SITE, PRODUCTS, CATEGORIES, BRAND, CONTACT } from '@/src/config/site.js';
+import { SITE, SEO, PRODUCTS, CATEGORIES, BRAND, CONTACT } from '@/src/config/site.js';
 import SmartImage from '@/components/SmartImage';
 import JsonLd from '@/components/JsonLd';
 import ProductClient from './ProductClient';
@@ -23,14 +23,30 @@ export async function generateMetadata({
 
   if (!kitten) return {};
 
+  const shortName = kitten.name.split(' — ')[0];
+  const title = `${shortName} — Bengal Kitten ($${kitten.price.toLocaleString()})`;
+  const description = `${shortName} (${kitten.colorPattern}) purebred Bengal kitten for sale at $${kitten.price.toLocaleString()} USD. DNA tested TICA breeder with free US delivery.`;
+
   return {
-    title: `${kitten.name} — ${kitten.colorPattern} Bengal Kitten | ${SITE.name}`,
-    description: `${kitten.shortDescription} Price: $${kitten.price.toLocaleString()} USD. TICA registered, DNA health tested with free US flight delivery.`,
+    title,
+    description,
+    keywords: [
+      ...SEO.primaryKeywords,
+      kitten.colorPattern.toLowerCase(),
+      `${shortName.toLowerCase()} bengal kitten`,
+    ],
     openGraph: {
       title: `${kitten.name} — ${kitten.colorPattern} Bengal Kitten`,
-      description: kitten.shortDescription,
+      description,
       url: `https://${SITE.domain}/shop/${kitten.category}/${kitten.slug}/`,
+      locale: 'en_US',
       images: kitten.images.map((img) => ({ url: img })),
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title: `${title} | ${SITE.name}`,
+      description,
+      images: [kitten.images[0]],
     },
     alternates: {
       canonical: `https://${SITE.domain}/shop/${kitten.category}/${kitten.slug}/`,
@@ -58,20 +74,34 @@ export default async function ProductDetailPage({
     (p) => p.category === kitten.category && p.slug !== kitten.slug
   ).slice(0, 3);
 
-  // Schema: Product + Offer + Brand + BreadcrumbList
+  // Schema: Product + Offer + Shipping + Brand + BreadcrumbList
   const productSchema = [
     {
       '@context': 'https://schema.org',
       '@type': 'Product',
       name: `${kitten.name} — Purebred Bengal Kitten`,
       description: kitten.description,
-      image: kitten.images,
+      image: kitten.images.map((img) => `https://${SITE.domain}${img}`),
       sku: kitten.slug,
       category: category.name,
+      keywords: [
+        'bengal kittens for sale',
+        'bengal cats and kittens for sale',
+        'buy a bengal cat',
+        kitten.colorPattern,
+        category.name,
+      ].join(', '),
       brand: {
         '@type': 'Brand',
         name: SITE.name,
       },
+      additionalProperty: [
+        { '@type': 'PropertyValue', name: 'Coat Pattern', value: kitten.colorPattern },
+        { '@type': 'PropertyValue', name: 'Sex', value: kitten.gender },
+        { '@type': 'PropertyValue', name: 'Age', value: kitten.dob },
+        { '@type': 'PropertyValue', name: 'Eye Color', value: kitten.eyes },
+        { '@type': 'PropertyValue', name: 'Health Clearances', value: kitten.healthStatus },
+      ],
       offers: {
         '@type': 'Offer',
         priceCurrency: SITE.currency,
@@ -79,9 +109,26 @@ export default async function ProductDetailPage({
         availability: 'https://schema.org/InStock',
         url: `https://${SITE.domain}/shop/${kitten.category}/${kitten.slug}/`,
         itemCondition: 'https://schema.org/NewCondition',
+        areaServed: {
+          '@type': 'Country',
+          name: 'United States',
+        },
+        shippingDetails: {
+          '@type': 'OfferShippingDetails',
+          shippingRate: {
+            '@type': 'MonetaryAmount',
+            value: 0,
+            currency: SITE.currency,
+          },
+          shippingDestination: {
+            '@type': 'DefinedRegion',
+            addressCountry: 'US',
+          },
+        },
         seller: {
           '@type': 'Organization',
           name: SITE.name,
+          url: `https://${SITE.domain}/`,
         },
       },
     },

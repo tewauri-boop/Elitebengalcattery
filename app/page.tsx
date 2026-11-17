@@ -1,7 +1,9 @@
 import Link from 'next/link';
-import { SITE, CONTACT, BRAND, CATEGORIES, PRODUCTS, FAQ, SHOP, REVIEWS } from '@/src/config/site.js';
+import { SITE, SEO, CONTACT, BRAND, CATEGORIES, PRODUCTS, FAQ, SHOP, REVIEWS } from '@/src/config/site.js';
 import SmartImage from '@/components/SmartImage';
 import JsonLd from '@/components/JsonLd';
+import TrustpilotSlider from '@/components/TrustpilotSlider';
+import FaqAccordion from '@/components/FaqAccordion';
 import {
   Sparkles,
   ShieldCheck,
@@ -9,31 +11,35 @@ import {
   Heart,
   Award,
   ArrowRight,
-  CheckCircle2,
   Calendar,
   Eye,
   MessageSquare,
   DollarSign,
   ChevronRight,
-  Star,
-  Quote,
 } from 'lucide-react';
 
 export const metadata = {
-  title: 'Elite Bengal Kittens for Sale | TICA Registered Purebred Cattery',
-  description: 'Discover ethically bred Elite Bengal kittens with wild rosetting and certified DNA health clearances. In-cabin nationwide pet nanny delivery included.',
+  title: {
+    absolute: 'Bengal Cats and Kittens for Sale | USA Bengal Breeder',
+  },
+  description:
+    'Explore Bengal kittens for sale & Bengal cats for adoption ($700–$2,000). Trusted USA Bengal cats breeder with Snow Bengal cats & near-me delivery.',
+  keywords: [...SEO.primaryKeywords, ...SEO.usaKeywords],
   openGraph: {
     type: 'website',
+    locale: 'en_US',
     siteName: SITE.name,
-    title: 'Elite Bengal Kittens for Sale | TICA Registered Purebred Cattery',
-    description: 'Discover ethically bred Elite Bengal kittens with wild rosetting and certified DNA health clearances. In-cabin nationwide pet nanny delivery included.',
+    title: 'Bengal Cats and Kittens for Sale | USA Bengal Breeder',
+    description:
+      'Buy a Bengal cat from a TICA-registered USA Bengal cats breeder. Purebred Bengals for sale ($700–$2,000), Snow Bengal cats & free US delivery.',
     url: `https://${SITE.domain}/`,
     images: [{ url: '/images/bengal_hero_kittens.jpg' }],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Elite Bengal Kittens for Sale | TICA Registered Purebred Cattery',
-    description: 'Discover ethically bred Elite Bengal kittens with wild rosetting and certified DNA health clearances. In-cabin nationwide pet nanny delivery included.',
+    title: 'Bengal Cats and Kittens for Sale | USA Bengal Breeder',
+    description:
+      'Purebred Bengal cats and kittens for sale ($700–$2,000). Snow Bengal cats, Brown Rosetted & Silver litters with 50-state near-me delivery.',
     images: ['/images/bengal_hero_kittens.jpg'],
   },
   alternates: {
@@ -51,14 +57,20 @@ export default function HomePage() {
   const productPrices = PRODUCTS.map((p) => p.price);
   const minPrice = Math.min(...productPrices);
   const maxPrice = Math.max(...productPrices);
+  const avgRating = (
+    REVIEWS.reduce((sum, r) => sum + r.rating, 0) / REVIEWS.length
+  ).toFixed(1);
 
-  // JSON-LD Schemas: Store, Organization, WebSite, SearchAction, FAQPage
+  // JSON-LD Schemas: Store/LocalBusiness/Organization, OfferCatalog, WebSite, SearchAction, HowTo, FAQPage
   const homeSchema = [
     {
       '@context': 'https://schema.org',
-      '@type': ['Store', 'Organization'],
+      '@type': ['Store', 'LocalBusiness', 'Organization'],
       '@id': `https://${SITE.domain}/#organization`,
       name: SITE.name,
+      url: `https://${SITE.domain}/`,
+      logo: `https://${SITE.domain}${SITE.logo}`,
+      image: `https://${SITE.domain}/images/bengal_hero_kittens.jpg`,
       description: BRAND.description,
       foundingDate: BRAND.foundingYear,
       foundingLocation: {
@@ -67,21 +79,36 @@ export default function HomePage() {
       },
       address: {
         '@type': 'PostalAddress',
-        addressRegion: 'North Carolina',
+        addressLocality: 'Raleigh',
+        addressRegion: 'NC',
         addressCountry: 'US',
       },
-      url: `https://${SITE.domain}/`,
+      geo: {
+        '@type': 'GeoCoordinates',
+        latitude: 35.7796,
+        longitude: -78.6382,
+      },
       email: CONTACT.email,
       telephone: CONTACT.phone,
       sameAs: BRAND.sameAs,
-      areaServed: ['United States'],
+      keywords: [...SEO.primaryKeywords, ...SEO.usaKeywords].join(', '),
+      areaServed: [
+        { '@type': 'Country', name: 'United States' },
+        ...SEO.usMetroAreas.map((city) => ({ '@type': 'Place', name: `${city}, USA` })),
+      ],
       numberOfItems: PRODUCTS.length,
       knowsAbout: [
-        'Bengal Cats',
-        'Bengal Kittens',
-        'Domestic Bengal Cats',
-        'Snow Bengal Kittens',
-        'Brown Rosetted Bengals',
+        'Bengal Cats and Kittens for Sale',
+        'Bengal Cats for Adoption',
+        'Bengal Kittens Near Me',
+        'Bengal Cats Near Me for Sale',
+        'How to Adopt a Bengal Cat',
+        'Bengal Cats Price',
+        'Snow Bengal Cats',
+        'Bengal Cats Breeder',
+        'Bengals for Sale',
+        'Buy a Bengal Cat',
+        'Bengal Kittens for Sale',
         'TICA Standards',
         'Feline Genetics',
       ],
@@ -90,17 +117,34 @@ export default function HomePage() {
         '@type': 'Brand',
         name: SITE.name,
       },
+      hasOfferCatalog: {
+        '@type': 'OfferCatalog',
+        name: 'Bengal Cats and Kittens for Sale in the USA',
+        itemListElement: CATEGORIES.map((cat) => ({
+          '@type': 'OfferCatalog',
+          name: cat.name,
+          url: `https://${SITE.domain}/shop/${cat.slug}/`,
+        })),
+      },
       makesOffer: {
         '@type': 'AggregateOffer',
         priceCurrency: SITE.currency,
         lowPrice: minPrice,
         highPrice: maxPrice,
         offerCount: PRODUCTS.length,
+        offers: PRODUCTS.map((p) => ({
+          '@type': 'Offer',
+          name: p.name,
+          price: p.price,
+          priceCurrency: SITE.currency,
+          availability: 'https://schema.org/InStock',
+          url: `https://${SITE.domain}/shop/${p.category}/${p.slug}/`,
+        })),
       },
       aggregateRating: {
         '@type': 'AggregateRating',
-        ratingValue: '5.0',
-        reviewCount: '140',
+        ratingValue: avgRating,
+        reviewCount: String(REVIEWS.length),
         bestRating: '5',
         worstRating: '1',
       },
@@ -112,6 +156,7 @@ export default function HomePage() {
       url: `https://${SITE.domain}/`,
       name: SITE.name,
       description: SITE.tagline,
+      inLanguage: 'en-US',
       publisher: {
         '@id': `https://${SITE.domain}/#organization`,
       },
@@ -126,8 +171,52 @@ export default function HomePage() {
     },
     {
       '@context': 'https://schema.org',
+      '@type': 'HowTo',
+      name: 'How to Adopt a Bengal Cat in the USA',
+      description:
+        'Step-by-step guide to buy a Bengal cat or reserve purebred Bengal kittens for sale with transparent Bengal cats price ($700–$2,000) and nationwide US delivery.',
+      totalTime: 'P3D',
+      estimatedCost: {
+        '@type': 'MonetaryAmount',
+        currency: 'USD',
+        minValue: minPrice,
+        maxValue: maxPrice,
+      },
+      step: [
+        {
+          '@type': 'HowToStep',
+          position: 1,
+          name: 'Browse Available Bengal Cats and Kittens for Sale',
+          text: 'Explore Brown Rosetted, Snow Bengal cats, Silver, and Charcoal kittens for sale to compare temperament, patterns, and transparent Bengal cats price ($700–$2,000).',
+          url: `https://${SITE.domain}/shop/`,
+        },
+        {
+          '@type': 'HowToStep',
+          position: 2,
+          name: 'Review Health Testing & Nursery Videos',
+          text: 'Inspect PK-Def and PRA-b negative genetic records, TICA pedigree documents, and request live photos via WhatsApp or TikTok @elitebengalcatter.',
+          url: `https://${SITE.domain}/about/`,
+        },
+        {
+          '@type': 'HowToStep',
+          position: 3,
+          name: 'Reserve Your Bengal Kitten with Deposit',
+          text: 'Secure your chosen kitten with a $500 reservation deposit via Zelle, PayPal, Cash App, or cryptocurrency for an automatic 10% adoption discount.',
+          url: `https://${SITE.domain}/contact/`,
+        },
+        {
+          '@type': 'HowToStep',
+          position: 4,
+          name: 'Receive In-Cabin Near-Me USA Flight Nanny Delivery',
+          text: 'Your Bengal kitten flies in-cabin with our dedicated flight courier and is hand-delivered safely to your nearest US airport or home.',
+          url: `https://${SITE.domain}/faq/`,
+        },
+      ],
+    },
+    {
+      '@context': 'https://schema.org',
       '@type': 'FAQPage',
-      mainEntity: FAQ.slice(0, 6).map((item) => ({
+      mainEntity: FAQ.map((item) => ({
         '@type': 'Question',
         name: item.question,
         acceptedAnswer: {
@@ -162,16 +251,16 @@ export default function HomePage() {
           <div className="max-w-2xl space-y-6">
             <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#D4AF37]/15 border border-[#D4AF37]/40 text-[#D4AF37] text-xs font-semibold uppercase tracking-wider backdrop-blur-md">
               <Award className="w-3.5 h-3.5" />
-              <span>TICA Registered Ethical Cattery • North Carolina</span>
+              <span>TICA Registered Bengal Cats Breeder • USA</span>
             </div>
 
             {/* THE ONLY H1 ON THE ENTIRE PAGE */}
             <h1 className="font-serif text-3xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-[#FAF7F2] leading-tight">
-              Elite Bengal Kittens with Wild Elegance & Champion Rosettes
+              Bengal Cats and Kittens for Sale — Purebred USA Cattery
             </h1>
 
             <p className="text-base sm:text-lg text-[#D5CEBF] font-normal leading-relaxed">
-              {BRAND.description}
+              Looking to buy a Bengal cat or find Bengal kittens near me? Explore DNA-tested Brown Rosetted, Silver, and Snow Bengal cats for adoption ($700–$2,000 USD) with free 50-state in-cabin delivery.
             </p>
 
             <div className="pt-2 flex flex-col sm:flex-row gap-3 sm:items-center">
@@ -253,13 +342,13 @@ export default function HomePage() {
           <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4">
             <div>
               <span className="text-xs uppercase font-bold tracking-widest text-[#8B5A2B]">
-                Immediate Placement Available
+                Bengals for Sale • ${minPrice.toLocaleString()}–${maxPrice.toLocaleString()} USD
               </span>
               <h2 className="font-serif text-2xl sm:text-4xl font-bold text-[#1E1B18] mt-1">
-                Featured Elite Bengal Kittens
+                Featured Bengal Kittens for Sale
               </h2>
               <p className="text-sm text-gray-600 mt-2 max-w-xl">
-                Each kitten is raised in our living room with endless affection, full core vaccinations, microchip, and pedigree records.
+                Transparent Bengal cats price from $700 to $2,000. Every kitten is raised underfoot with core vaccinations, microchip, TICA registration, and nationwide US delivery.
               </p>
             </div>
             <Link
@@ -297,15 +386,16 @@ export default function HomePage() {
 
                 <div className="p-5 flex-1 flex flex-col justify-between">
                   <div className="space-y-2">
-                    <div className="text-[11px] uppercase tracking-wider text-[#8B5A2B] font-semibold">
-                      {kitten.colorPattern}
+                    <div className="flex items-center justify-between gap-2 text-[11px] uppercase tracking-wider font-semibold">
+                      <span className="text-[#8B5A2B] truncate">{kitten.colorPattern}</span>
+                      <span className="text-gray-600 shrink-0">{kitten.dob}</span>
                     </div>
                     <h3 className="font-serif text-base font-bold text-[#1E1B18] group-hover:text-[#8B5A2B] transition-colors">
                       <Link href={`/shop/${kitten.category}/${kitten.slug}/`}>
                         {kitten.name}
                       </Link>
                     </h3>
-                    <p className="text-xs text-gray-500 line-clamp-2 leading-relaxed">
+                    <p className="text-xs text-gray-500 line-clamp-3 leading-relaxed">
                       {kitten.shortDescription}
                     </p>
                   </div>
@@ -467,13 +557,13 @@ export default function HomePage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-2xl mx-auto mb-14">
             <span className="text-xs uppercase font-bold tracking-widest text-[#8B5A2B]">
-              Seamless & Safe
+              Bengal Cats for Adoption • 50-State USA Delivery
             </span>
             <h2 className="font-serif text-2xl sm:text-4xl font-bold text-[#1E1B18] mt-1">
-              How to Welcome Your Bengal Kitten
+              How to Adopt a Bengal Cat
             </h2>
             <p className="text-sm text-gray-600 mt-2">
-              Our concierge team makes reserving and welcoming your new kitten smooth, transparent, and completely stress-free.
+              Whether you are searching for Bengal cats near me for sale in North Carolina or anywhere across the USA, buying a purebred Bengal kitten is simple and protected.
             </p>
           </div>
 
@@ -521,89 +611,22 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 7. ADOPTER REVIEWS & TESTIMONIALS */}
+      {/* 7. ADOPTER REVIEWS & TESTIMONIALS (TRUSTPILOT SLIDEBAR) */}
       <section id="reviews" className="py-20 bg-white border-t border-[#E6E0D6] scroll-mt-24">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center max-w-3xl mx-auto mb-14">
-            <span className="text-xs uppercase font-bold tracking-widest text-[#8B5A2B]">
-              Verified Family Testimonials
+          <div className="text-center max-w-3xl mx-auto mb-10">
+            <span className="text-xs uppercase font-bold tracking-widest text-[#007A52]">
+              Verified Trustpilot Adopter Reviews
             </span>
             <h2 className="font-serif text-2xl sm:text-4xl font-bold text-[#1E1B18] mt-2">
-              Loved in Forever Homes Across North America
+              Transparent Reviews from Bengal Families
             </h2>
             <p className="text-sm sm:text-base text-gray-600 mt-3 leading-relaxed">
-              Read real stories from families who welcomed our purebred Bengal kittens, received in-cabin flight nanny delivery, and experienced our life-long cattery support.
+              Slide through honest 5-star, 4-star, and 3-star Trustpilot feedback from families who welcomed our purebred Bengal kittens across North America.
             </p>
-
-            {/* Aggregate Score Bar */}
-            <div className="mt-6 inline-flex flex-wrap items-center justify-center gap-4 sm:gap-6 py-3 px-6 bg-[#FAF7F2] rounded-2xl border border-[#E6E0D6] shadow-xs">
-              <div className="flex items-center gap-1.5">
-                <div className="flex text-[#D4AF37]">
-                  {[...Array(5)].map((_, i) => (
-                    <Star key={i} className="w-4 h-4 fill-[#D4AF37]" />
-                  ))}
-                </div>
-                <span className="text-xs font-bold text-[#1E1B18]">5.0 Out of 5.0</span>
-              </div>
-              <span className="text-gray-300 hidden sm:inline" aria-hidden="true">•</span>
-              <span className="text-xs font-medium text-gray-700">140+ Happy Bengal Families</span>
-              <span className="text-gray-300 hidden sm:inline" aria-hidden="true">•</span>
-              <span className="text-xs font-medium text-emerald-800 flex items-center gap-1">
-                <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600" />
-                100% In-Cabin Flight Nanny Delivery
-              </span>
-            </div>
           </div>
 
-          {/* Reviews Grid (6 Reviews in 3-column responsive layout) */}
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
-            {REVIEWS.map((review) => (
-              <div
-                key={review.id}
-                className="bg-[#FAF7F2] rounded-3xl p-6 sm:p-8 border border-[#E6E0D6] shadow-sm hover:shadow-md transition-all flex flex-col justify-between"
-              >
-                <div>
-                  <div className="flex items-center justify-between mb-4">
-                    <div className="flex text-[#D4AF37]">
-                      {[...Array(review.rating)].map((_, i) => (
-                        <Star key={i} className="w-4 h-4 fill-[#D4AF37]" />
-                      ))}
-                    </div>
-                    <span className="inline-flex items-center gap-1 text-[11px] text-emerald-800 bg-emerald-50 px-2.5 py-1 rounded-full font-semibold border border-emerald-200">
-                      <CheckCircle2 className="w-3 h-3 text-emerald-600" />
-                      Verified Adopter
-                    </span>
-                  </div>
-
-                  <h3 className="font-serif text-lg font-bold text-[#1E1B18] mb-2 leading-snug">
-                    &ldquo;{review.headline}&rdquo;
-                  </h3>
-
-                  <p className="text-xs sm:text-sm text-gray-600 leading-relaxed italic mb-6">
-                    &ldquo;{review.text}&rdquo;
-                  </p>
-                </div>
-
-                <div className="pt-4 border-t border-[#E6E0D6] flex items-center gap-4">
-                  <div className="relative w-14 h-14 rounded-2xl overflow-hidden shrink-0 border-2 border-white shadow-sm">
-                    <SmartImage
-                      src={review.image}
-                      alt={`${review.kittenAdopted} - adopted by ${review.author}`}
-                      fill
-                      className="object-cover"
-                    />
-                  </div>
-                  <div className="text-xs">
-                    <div className="font-bold text-[#1E1B18] text-sm">{review.author}</div>
-                    <div className="text-gray-500 font-medium">
-                      {review.location} • <span className="text-[#8B5A2B] font-semibold">{review.variety}</span>
-                    </div>
-                    <div className="text-[11px] text-gray-400 mt-0.5">{review.date}</div>
-                  </div>
-                </div>
-              </div>
-            ))}
-          </div>
+          <TrustpilotSlider reviews={REVIEWS} />
 
           {/* Social Proof CTA */}
           <div className="mt-12 text-center">
@@ -646,21 +669,7 @@ export default function HomePage() {
             </h2>
           </div>
 
-          <div className="space-y-4">
-            {FAQ.slice(0, 5).map((item, idx) => (
-              <div
-                key={idx}
-                className="p-5 rounded-xl border border-[#E6E0D6] bg-[#FAF7F2] hover:border-[#8B5A2B]/40 transition-colors"
-              >
-                <h3 className="font-serif text-base font-bold text-[#1E1B18] mb-2">
-                  {item.question}
-                </h3>
-                <p className="text-sm text-gray-600 leading-relaxed">
-                  {item.answer}
-                </p>
-              </div>
-            ))}
-          </div>
+          <FaqAccordion items={FAQ.slice(0, 5)} variant="cream" />
 
           <div className="mt-8 text-center">
             <Link
