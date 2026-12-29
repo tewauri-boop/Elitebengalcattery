@@ -1,51 +1,37 @@
 # Elite Bengal Cattery — USA SEO Keyword Map & Schema Strategy
 
-## Primary Target Keywords (11 Core Search Terms)
-1. **bengal cats and kittens for sale** — Homepage, `/shop/`, Global `keywords`
-2. **bengal cats for adoption** — Homepage, `/faq/`, `/blog/how-to-adopt-a-bengal-cat-price-guide-usa/`
-3. **bengal kittens near me** — Homepage (`areaServed` 20 US metros), `/shop/`, `/faq/`
-4. **bengal cats near me for sale** — `/shop/`, `/shop/silver-charcoal/`, `/contact/`
-5. **how to adopt a bengal cat** — Homepage `HowTo` schema, `/faq/`, `/blog/how-to-adopt-a-bengal-cat-price-guide-usa/`
-6. **bengal cats price** — Featured `$700–$2,000` range, `AggregateOffer` schema, `/faq/`, `/blog/how-to-adopt-a-bengal-cat-price-guide-usa/`
-7. **snow bengal cats** — `/shop/snow-bengals/`, Product pages, `/blog/understanding-bengal-colors-brown-snow-silver-charcoal/`
-8. **bengal cats breeder** — Homepage (`LocalBusiness` + `Store` + `Organization`), `/about/`, `/wholesale/`
-9. **bengals for sale** — `/shop/`, `/shop/brown-rosetted/`, Product `CollectionPage`
-10. **buy a bengal cat** — `/contact/`, `/shop/[category]/[slug]/` (`Product` + `Offer` + `OfferShippingDetails`)
-11. **bengal kittens for sale** — Global title/description, `/shop/`, `/shop/[category]/`
+## Main Keyword
+- **bengal kittens for sale near me** — Root layout `<title>`, Homepage `<title>` & `<h1>`, `/shop/`, `/shop/[category]/`, `/faq/`, `/contact/`, `LocalBusiness.knowsAbout`, `areaServed` (28 US states/metros), and `llms.txt`.
 
-## Supporting USA Semantic Keyword Clusters
-1. **TICA & Ethical Breeder Signals:**
-   - tica registered bengal breeder usa
-   - ethical bengal cat breeder north carolina
-   - dna health tested bengal kittens
-   - pk def negative bengal kittens / pra b clear bengal cats / hcm screened
+## All 27 Indexed USA Target Keywords
+1. **bengal kittens** — Global `SEO.primaryKeywords`, Homepage, `/shop/`, Product & Category schema
+2. **bengal kittens for sale** — Global `SEO.primaryKeywords`, Homepage, `/shop/`, `/shop/brown-rosetted/`
+3. **bengal cats and kittens for sale** — Global `SEO.primaryKeywords`, `/shop/`, `HowTo`, `FAQ`
+4. **bengal kittens for sale $300** — `SEO.primaryKeywords`, honest consumer-protection FAQ explaining $300 listing scams vs. $500–$1,500 DNA-tested purebred pricing
+5. **bengal kittens near me** — Homepage, `/shop/snow-bengals/`, `/faq/`, `/contact/`
+6. **snow bengal kittens for sale** (and `snow bengal kittens for sa`) — `/shop/snow-bengals/`, `FAQ`, `SEO.primaryKeywords` / `SEO.usaKeywords`
+7. **bengal kittens price** — `FAQ`, Homepage, `AggregateOffer` ($500–$1,500), `/blog/how-to-adopt-a-bengal-cat-price-guide-usa/`
+8. **leopard bengal kittens** — `/shop/brown-rosetted/`, Homepage `<h1>`/copy, `HowTo`, `FAQ`
+9. **bengal kittens for sale in ohio** — `SEO.primaryKeywords`, `areaServed` (Ohio, Columbus, Cleveland), Homepage regional delivery grid, `FAQ`
+10. **black bengal kittens for sale** — `/shop/silver-charcoal/`, Homepage, `FAQ`, `LocalBusiness.knowsAbout`
+11. **silver bengal kittens for sale** — `/shop/silver-charcoal/`, Homepage, `FAQ`, `LocalBusiness.knowsAbout`
+12. **where to buy bengal kittens** — `HowTo` schema title, Homepage hero, `/contact/`, `/faq/`, `/shop/breeding-rights/`
+13. **white bengal kittens for sale** — `/shop/snow-bengals/`, Homepage, `FAQ`, `LocalBusiness.knowsAbout`
+14. **bengal cat kittens for sale florida** — `SEO.primaryKeywords`, `areaServed` (Florida, Miami, Tampa, Orlando, Jacksonville), `FAQ`
+15. **bengal cat kittens for sale new york** — `SEO.primaryKeywords`, `areaServed` (New York, New York City, NYC), `FAQ`
+16. **bengal kittens for adoption near me** — `FAQ`, `/shop/breeding-rights/`, `LocalBusiness.knowsAbout`
+17. **bengal kittens for sale florida** — Homepage regional delivery grid, `areaServed`, `FAQ`
+18. **bengal kittens for sale nyc** — Homepage regional delivery grid, `areaServed`, `FAQ`
+19. **bengal cat price** — Global `$500–$1,500` pricing, `AggregateOffer`, `/faq/`, `/blog/how-to-adopt-a-bengal-cat-price-guide-usa/`
+20. **domestic cats bengal** — Global `SEO.primaryKeywords`, Homepage, `/about/`, `/faq/`, `/shop/silver-charcoal/`
+21. **bengal kitty cats** — Global `SEO.primaryKeywords`, `/shop/`, Homepage featured intro, `FAQ`
+22. **bengal cats near me** — Homepage regional delivery grid, `/shop/silver-charcoal/`, `FAQ`
+23. **bengal cat breeders near me** — Homepage hero, `/shop/breeding-rights/`, `/contact/`, `FAQ`, `LocalBusiness.knowsAbout`
+24. **leopard bengal cat price** — `/shop/brown-rosetted/`, `HowTo`, Homepage featured intro, `FAQ`
+25. **adopting bengal cats** — `HowTo`, `FAQ`, `/shop/breeding-rights/`, `LocalBusiness.knowsAbout`
+26. **bengal cat rescue near me** — `FAQ` (ethical rescue vs. TICA purebred breeder guidance), `SEO.primaryKeywords`, `LocalBusiness.knowsAbout`
 
-2. **Coat Pattern & Lineage Varieties:**
-   - purebred bengal kittens for sale usa
-   - brown rosetted bengal kittens
-   - snow lynx bengal cats for sale
-   - silver bengal kittens for sale
-   - charcoal bengal kittens
-
-3. **USA Delivery & Transactional Intent:**
-   - bengal kitten adoption near me
-   - bengal kittens with flight nanny delivery
-   - 50-state in-cabin pet courier delivery ($0 USD shipping)
-
-## Page-by-Page Keyword & Schema Assignment
-
-| Page Route | Primary Keyword Focus | Secondary Keywords | Schema.org Types |
-|---|---|---|---|
-| `/` | Bengal Cats and Kittens for Sale | Bengal Cats Breeder, How to Adopt a Bengal Cat, Bengal Cats Price ($700–$2,000) | Store, LocalBusiness, Organization, OfferCatalog, AggregateOffer, AggregateRating, WebSite, SearchAction, HowTo, FAQPage |
-| `/shop/` | Bengals for Sale ($700–$2K) | Bengal Kittens for Sale, Bengal Cats Near Me for Sale, Snow Bengal Cats | CollectionPage, ItemList, Product, Offer, BreadcrumbList |
-| `/shop/brown-rosetted/` | Brown Rosetted Bengals for Sale | Bengals for Sale, Buy a Bengal Cat, Bengal Kittens for Sale | CollectionPage, ItemList, BreadcrumbList |
-| `/shop/snow-bengals/` | Snow Bengal Cats & Kittens for Sale | Snow Lynx Bengal Cats, Bengal Kittens Near Me | CollectionPage, ItemList, BreadcrumbList |
-| `/shop/silver-charcoal/` | Silver & Charcoal Bengals for Sale | Bengal Cats Near Me for Sale, Bengal Cats Price | CollectionPage, ItemList, BreadcrumbList |
-| `/shop/breeding-rights/` | Bengal Breeding Rights & Show Cats | Bengal Cats Breeder, TICA Registered Bengal Breeder USA | CollectionPage, ItemList, BreadcrumbList |
-| `/shop/[category]/[slug]/` | Individual Kitten + Price + Color | Buy a Bengal Cat, Bengal Kittens for Sale | Product, Offer, OfferShippingDetails ($0 US), PropertyValue, BreadcrumbList |
-| `/about/` | USA Bengal Cats Breeder | Ethical Bengal Breeder North Carolina, 50-State Delivery | AboutPage, LocalBusiness, Organization, BreadcrumbList |
-| `/faq/` | How to Adopt a Bengal Cat & Price FAQ | Bengal Cats Price ($700–$2,000), Bengal Kittens Near Me | FAQPage, BreadcrumbList |
-| `/blog/` | Bengal Care, Prices & Adoption Guides | How to Adopt a Bengal Cat, Snow Bengal Cats | Blog, CollectionPage, BreadcrumbList |
-| `/blog/[slug]/` | Guide Topic + USA Buyer Checklist | Bengal Cats Price, Genetic Screening, Nutrition | BlogPosting, BreadcrumbList |
-| `/contact/` | Buy a Bengal Cat — USA Inquiry | Bengal Cats Near Me for Sale, Bengal Cats Breeder | ContactPage, LocalBusiness, Organization |
-| `/search/` | Search Bengals & Kittens for Sale | Snow Bengal Cats, Coat Patterns | SearchResultsPage |
+## USA Geo-Targeting (`en-US`, US-NC HQ, 50-State Coverage)
+- **Hreflang & Locale:** Every route emits `en_US` OpenGraph locale and `en-US` canonical/alternate hreflang aligned with North Carolina HQ (`geo.region: US-NC`) and `$500–$1,500 USD` pricing.
+- **28 US States & Metros in `areaServed`:** North Carolina, Raleigh, Charlotte, Ohio, Columbus, Cleveland, Florida, Miami, Tampa, Orlando, Jacksonville, New York, New York City, NYC, Los Angeles, Chicago, Houston, Austin, Dallas, Atlanta, Seattle, Denver, Phoenix, Boston, San Diego, Nashville, Philadelphia, Washington DC.
+- **FAQ Schema (`FAQPage`):** 14 click-to-reveal Q&As synced cleanly between `src/config/site.js`, Homepage (first 6), `/faq/` (all 14), and JSON-LD `FAQPage` markup.

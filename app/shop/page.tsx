@@ -3,27 +3,30 @@ import ShopClient from './ShopClient';
 import JsonLd from '@/components/JsonLd';
 
 export const metadata = {
-  title: 'Bengal Kittens for Sale ($700–$2K)',
+  title: 'Bengal Kittens for Sale Near Me',
   description:
-    'Shop purebred Bengals for sale & Bengal cats for adoption ($700–$2,000). Snow Bengal cats, Brown Rosetted & Silver kittens with free USA delivery.',
-  keywords: [...SEO.primaryKeywords, ...SEO.usaKeywords],
+    'Browse Bengal cats and kittens for sale near me ($500–$1,500). Leopard, snow, white, silver & black Bengal kitty cats with free US delivery.',
+  keywords: [...SEO.primaryKeywords, ...SEO.usaKeywords, ...SEO.findKeywords],
   openGraph: {
-    title: 'Bengal Kittens for Sale ($700–$2K) | Elite Bengal Cattery',
+    title: 'Bengal Kittens for Sale Near Me | Elite Bengal Cattery',
     description:
-      'Shop purebred Bengals for sale & Bengal cats for adoption ($700–$2,000). Snow Bengal cats, Brown Rosetted & Silver kittens with free USA delivery.',
+      'Browse Bengal cats and kittens for sale near me ($500–$1,500). Leopard, snow, white, silver & black Bengal kitty cats with free US delivery.',
     url: `https://${SITE.domain}/shop/`,
     locale: 'en_US',
     images: [{ url: '/images/bengal_hero_kittens.jpg' }],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Bengal Kittens for Sale ($700–$2K) | Elite Bengal Cattery',
+    title: 'Bengal Kittens for Sale Near Me | Elite Bengal Cattery',
     description:
-      'Compare purebred Bengal cats and kittens for sale ($700–$2,000). TICA Bengal cats breeder offering 50-state near-me flight nanny delivery.',
+      'Compare Bengal kittens price ($500–$1,500) & leopard Bengal cat price. Free delivery to Ohio, Florida, New York, NYC & all 50 US states.',
     images: ['/images/bengal_hero_kittens.jpg'],
   },
   alternates: {
     canonical: `https://${SITE.domain}/shop/`,
+    languages: {
+      'en-US': `https://${SITE.domain}/shop/`,
+    },
   },
   other: {
     'og:updated_time': new Date().toISOString(),
@@ -37,9 +40,9 @@ export default function ShopIndexPage() {
       '@type': 'CollectionPage',
       name: 'Bengal Cats and Kittens for Sale in the USA',
       description:
-        'Available purebred Bengal kittens for sale ($700–$2,000 USD) from our TICA-registered USA Bengal cats breeder, including Snow Bengal cats and Brown Rosetted litters.',
+        'Available purebred Bengal kittens for sale ($500–$1,500 USD) from our TICA-registered USA Bengal cats breeder with free 50-state flight nanny delivery.',
       url: `https://${SITE.domain}/shop/`,
-      keywords: SEO.primaryKeywords.join(', '),
+      keywords: [...SEO.primaryKeywords, ...SEO.usaKeywords, ...SEO.findKeywords].join(', '),
       mainEntity: {
         '@type': 'ItemList',
         numberOfItems: PRODUCTS.length,
@@ -57,6 +60,7 @@ export default function ShopIndexPage() {
               priceCurrency: SITE.currency,
               price: p.price,
               availability: 'https://schema.org/InStock',
+              areaServed: { '@type': 'Country', name: 'United States' },
               url: `https://${SITE.domain}/shop/${p.category}/${p.slug}/`,
             },
           },

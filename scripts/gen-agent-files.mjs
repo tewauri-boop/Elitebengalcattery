@@ -127,11 +127,17 @@ const llmsTxt = `# ${SITE.name}
 ${BRAND.description}
 
 Located in ${CONTACT.hq}. Contact via WhatsApp at ${CONTACT.whatsapp} or email at ${CONTACT.email}.
-Transparent Bengal cats price range: $${minPrice.toLocaleString()} to $${maxPrice.toLocaleString()} USD.
-Free white-glove in-cabin pet nanny flight delivery across all 50 US states (${SEO.usMetroAreas.join(', ')}). 10% instant discount when reserving via cryptocurrency.
+Transparent Bengal cat price range: $${minPrice.toLocaleString()} to $${maxPrice.toLocaleString()} USD.
+Free white-glove in-cabin pet nanny flight delivery across all 50 US states (${SEO.usMetroAreas.join(', ')}).
 
 ## Primary USA Bengal Adoption & Shopping Topics
 ${SEO.primaryKeywords.map((kw) => `- ${kw}`).join('\n')}
+
+## Supporting USA Search Topics
+${SEO.usaKeywords.map((kw) => `- ${kw}`).join('\n')}
+
+## High-Intent USA Find & Discovery Keywords
+${SEO.findKeywords.map((kw) => `- ${kw}`).join('\n')}
 
 ## Available Bengal Kittens for Sale
 ${categoryList}
@@ -141,10 +147,10 @@ ${blogList}
 
 ## Guidance & Information
 - [About Our Cattery](https://${domain}/about/): Ethical USA Bengal cats breeder, genetic screening, and family nursery upbringing.
-- [How to Adopt a Bengal Cat & FAQ](https://${domain}/faq/): Reservation steps, Bengal cats price details ($${minPrice.toLocaleString()}–$${maxPrice.toLocaleString()}), health warranties, and air courier delivery.
-- [Bengal Education Blog](https://${domain}/blog/): Comprehensive guides to Bengal nutrition, Snow Bengal cats genetics, and home enrichment.
+- [Bengal Cat Price & Adoption FAQ](https://${domain}/faq/): Reservation steps, how much are Bengal kittens ($${minPrice.toLocaleString()}–$${maxPrice.toLocaleString()}), health warranties, and 50-state US flight nanny delivery.
+- [Bengal Education Blog](https://${domain}/blog/): Comprehensive guides to domestic cats Bengal nutrition, Snow Bengal cats genetics, and buyer pricing.
 - [Wholesale & Breeding Rights](https://${domain}/wholesale/): Program details and pedigree requirements for ethical catteries.
-- [Buy a Bengal Cat & Live Concierge](https://${domain}/contact/): Reach our adoption team via WhatsApp or reservation inquiries.
+- [Buy a Bengal Kitten via WhatsApp & Email](https://${domain}/contact/): Reach our adoption team via WhatsApp or email inquiries.
 
 ## Optional
 - [API Catalog](https://${domain}/.well-known/api-catalog): RFC 9727 linkset catalog of available endpoints.
@@ -282,7 +288,7 @@ const mcpServerCard = {
       "payment": SHOP.paymentMethods,
       "currency": SITE.currency,
       "minimumOrder": "0",
-      "freeShipping": "Free White-Glove Pet Courier Delivery"
+      "freeShipping": "Free White-Glove 50-State US Pet Courier Delivery"
     }
   },
   "legal": {
@@ -376,7 +382,7 @@ const acpJson = {
   "legal": {
     "age_restriction": "none",
     "region": "United States",
-    "ships_to": "United States (Nationwide Courier)",
+    "ships_to": "United States (50-State In-Cabin Flight Nanny Courier)",
     "product_type": "Purebred Bengal Kittens",
     "compliance": "TICA Registered Ethical Cattery"
   }

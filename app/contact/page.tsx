@@ -4,27 +4,30 @@ import ContactClient from './ContactClient';
 import { Suspense } from 'react';
 
 export const metadata = {
-  title: 'Buy a Bengal Cat — USA Inquiry',
+  title: 'Buy Bengal Kittens Near Me — USA',
   description:
-    'Ready to buy a Bengal cat or find Bengal cats near me for sale? Message our North Carolina Bengal cats breeder for availability, prices & US delivery.',
-  keywords: [...SEO.primaryKeywords, ...SEO.usaKeywords],
+    'Message our Bengal cat breeders near me to buy Bengal kittens ($500–$1,500). Free in-cabin flight delivery to Ohio, Florida, New York, NYC & USA.',
+  keywords: [...SEO.primaryKeywords, ...SEO.usaKeywords, ...SEO.findKeywords],
   openGraph: {
-    title: 'Buy a Bengal Cat — USA Inquiry | Elite Bengal Cattery',
+    title: 'Buy Bengal Kittens Near Me — USA | Elite Bengal Cattery',
     description:
-      'Ready to buy a Bengal cat or find Bengal cats near me for sale? Message our North Carolina Bengal cats breeder for availability, prices & US delivery.',
+      'Message our Bengal cat breeders near me to buy Bengal kittens ($500–$1,500). Free in-cabin flight delivery to Ohio, Florida, New York, NYC & USA.',
     url: `https://${SITE.domain}/contact/`,
     locale: 'en_US',
     images: [{ url: '/images/bengal_hero_kittens.jpg' }],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Buy a Bengal Cat — USA Inquiry | Elite Bengal Cattery',
+    title: 'Buy Bengal Kittens Near Me — USA | Elite Bengal Cattery',
     description:
-      'Inquire about Bengal cats and kittens for sale ($700–$2,000), Snow Bengal cats & near-me 50-state flight courier delivery.',
+      'Where to buy Bengal kittens near me: leopard, snow, white, silver & black Bengal kittens ($500–$1,500) delivered free across all 50 US states.',
     images: ['/images/bengal_hero_kittens.jpg'],
   },
   alternates: {
     canonical: `https://${SITE.domain}/contact/`,
+    languages: {
+      'en-US': `https://${SITE.domain}/contact/`,
+    },
   },
   other: {
     'og:updated_time': new Date().toISOString(),
@@ -35,11 +38,11 @@ export default function ContactPage() {
   const contactSchema = {
     '@context': 'https://schema.org',
     '@type': 'ContactPage',
-    name: 'Buy a Bengal Cat — Contact Elite Bengal Cattery',
+    name: 'Buy a Bengal Kitten — Contact Elite Bengal Cattery',
     description:
-      'USA adoption inquiries, Bengal cats price quotes ($700–$2,000), and near-me flight nanny delivery coordination.',
+      'USA adoption inquiries, Bengal cat price quotes ($500–$1,500), and 50-state near-me flight nanny delivery coordination.',
     url: `https://${SITE.domain}/contact/`,
-    keywords: SEO.primaryKeywords.join(', '),
+    keywords: [...SEO.primaryKeywords, ...SEO.usaKeywords, ...SEO.findKeywords].join(', '),
     mainEntity: {
       '@type': ['LocalBusiness', 'Organization'],
       name: SITE.name,
@@ -62,7 +65,7 @@ export default function ContactPage() {
   return (
     <main id="main">
       <JsonLd data={contactSchema} />
-      <Suspense fallback={<div className="py-20 text-center text-sm text-gray-500">Loading adoption concierge...</div>}>
+      <Suspense fallback={<div className="py-20 text-center text-sm text-gray-500">Loading contact page...</div>}>
         <ContactClient />
       </Suspense>
     </main>

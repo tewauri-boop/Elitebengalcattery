@@ -25,13 +25,15 @@ export async function generateMetadata({
 
   const shortName = kitten.name.split(' — ')[0];
   const title = `${shortName} — Bengal Kitten ($${kitten.price.toLocaleString()})`;
-  const description = `${shortName} (${kitten.colorPattern}) purebred Bengal kitten for sale at $${kitten.price.toLocaleString()} USD. DNA tested TICA breeder with free US delivery.`;
+  const description = `${shortName} (${kitten.colorPattern}) purebred Bengal kitten for sale at $${kitten.price.toLocaleString()} USD. DNA-tested TICA USA breeder with free US delivery.`;
 
   return {
     title,
     description,
     keywords: [
       ...SEO.primaryKeywords,
+      ...SEO.usaKeywords,
+      ...SEO.findKeywords,
       kitten.colorPattern.toLowerCase(),
       `${shortName.toLowerCase()} bengal kitten`,
     ],
@@ -50,6 +52,9 @@ export async function generateMetadata({
     },
     alternates: {
       canonical: `https://${SITE.domain}/shop/${kitten.category}/${kitten.slug}/`,
+      languages: {
+        'en-US': `https://${SITE.domain}/shop/${kitten.category}/${kitten.slug}/`,
+      },
     },
     other: {
       'og:updated_time': new Date().toISOString(),
@@ -85,9 +90,9 @@ export default async function ProductDetailPage({
       sku: kitten.slug,
       category: category.name,
       keywords: [
-        'bengal kittens for sale',
-        'bengal cats and kittens for sale',
-        'buy a bengal cat',
+        ...SEO.primaryKeywords,
+        ...SEO.usaKeywords,
+        ...SEO.findKeywords,
         kitten.colorPattern,
         category.name,
       ].join(', '),
@@ -165,35 +170,35 @@ export default async function ProductDetailPage({
   ];
 
   return (
-    <main id="main" className="py-10 bg-[#FAF7F2]">
+    <main id="main" className="py-10 bg-[#F4F7F9]">
       <JsonLd data={productSchema} />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Breadcrumb Navigation */}
         <nav className="flex items-center gap-2 text-xs text-gray-500 mb-6" aria-label="Breadcrumb">
-          <Link href="/" className="hover:text-[#8B5A2B]">Home</Link>
+          <Link href="/" className="hover:text-[#965B29]">Home</Link>
           <span>/</span>
-          <Link href="/shop/" className="hover:text-[#8B5A2B]">Shop</Link>
+          <Link href="/shop/" className="hover:text-[#965B29]">Shop</Link>
           <span>/</span>
-          <Link href={`/shop/${category.slug}/`} className="hover:text-[#8B5A2B]">{category.name}</Link>
+          <Link href={`/shop/${category.slug}/`} className="hover:text-[#965B29]">{category.name}</Link>
           <span>/</span>
           <span className="text-gray-900 font-semibold">{kitten.name}</span>
         </nav>
 
         {/* Kitten Header: EXACTLY ONE H1 ON THIS PAGE */}
         <div className="mb-6">
-          <h1 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-[#1E1B18] tracking-tight">
+          <h1 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-[#182026] tracking-tight">
             {kitten.name} — {kitten.colorPattern} Bengal Kitten
           </h1>
         </div>
 
-        {/* Client Product View (Interactive Gallery, Cart, WhatsApp Concierge) */}
+        {/* Client Product View (Interactive Gallery, Cart, WhatsApp & Email) */}
         <ProductClient kitten={kitten} />
 
         {/* Detailed Description & Medical Schedule */}
-        <div className="mt-16 bg-white rounded-3xl p-8 sm:p-12 border border-[#E6E0D6] shadow-sm space-y-8">
+        <div className="mt-16 bg-white rounded-3xl p-8 sm:p-12 border border-[#E8EEF2] shadow-sm space-y-8">
           <div>
-            <h2 className="font-serif text-2xl font-bold text-[#1E1B18] mb-4">
+            <h2 className="font-serif text-2xl font-bold text-[#182026] mb-4">
               Kitten Biography & Personality
             </h2>
             <p className="text-base text-gray-700 leading-relaxed max-w-4xl">
@@ -202,7 +207,7 @@ export default async function ProductDetailPage({
           </div>
 
           <div className="border-t border-gray-100 pt-8">
-            <h2 className="font-serif text-xl font-bold text-[#1E1B18] mb-4">
+            <h2 className="font-serif text-xl font-bold text-[#182026] mb-4">
               What Is Included with {kitten.name}
             </h2>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm text-gray-700">
@@ -220,7 +225,7 @@ export default async function ProductDetailPage({
               </div>
               <div className="flex items-start gap-3">
                 <CheckCircle2 className="w-5 h-5 text-emerald-600 shrink-0 mt-0.5" />
-                <span><strong>Complimentary Flight Nanny:</strong> In-cabin flight courier delivery directly to your closest major airport.</span>
+                <span><strong>Complimentary US Flight Nanny:</strong> Free in-cabin flight nanny hand-delivery directly to your closest major US airport across all 50 states.</span>
               </div>
               <div className="flex items-start gap-3">
                 <CheckCircle2 className="w-5 h-5 text-emerald-600 shrink-0 mt-0.5" />
@@ -238,12 +243,12 @@ export default async function ProductDetailPage({
         {relatedKittens.length > 0 && (
           <div className="mt-16">
             <div className="flex items-center justify-between mb-8">
-              <h2 className="font-serif text-2xl font-bold text-[#1E1B18]">
+              <h2 className="font-serif text-2xl font-bold text-[#182026]">
                 More {category.name} Available
               </h2>
               <Link
                 href={`/shop/${category.slug}/`}
-                className="text-xs font-bold text-[#8B5A2B] hover:underline"
+                className="text-xs font-bold text-[#965B29] hover:underline"
               >
                 View Category ({category.name}) →
               </Link>
@@ -253,7 +258,7 @@ export default async function ProductDetailPage({
               {relatedKittens.map((rel) => (
                 <div
                   key={rel.slug}
-                  className="bg-white rounded-2xl border border-[#E6E0D6] shadow-sm hover:shadow-lg transition-all overflow-hidden group flex flex-col"
+                  className="bg-white rounded-2xl border border-[#E8EEF2] shadow-sm hover:shadow-lg transition-all overflow-hidden group flex flex-col"
                 >
                   <div className="product-frame relative bg-gray-100">
                     <SmartImage
@@ -268,7 +273,7 @@ export default async function ProductDetailPage({
                   </div>
                   <div className="p-4 flex-1 flex flex-col justify-between">
                     <div>
-                      <h3 className="font-serif text-base font-bold text-[#1E1B18] group-hover:text-[#8B5A2B]">
+                      <h3 className="font-serif text-base font-bold text-[#182026] group-hover:text-[#965B29]">
                         <Link href={`/shop/${rel.category}/${rel.slug}/`}>{rel.name}</Link>
                       </h3>
                       <p className="text-xs text-gray-500 mt-1 line-clamp-1">{rel.shortDescription}</p>
@@ -276,7 +281,7 @@ export default async function ProductDetailPage({
                     <div className="mt-4 pt-3 border-t border-gray-100 text-right">
                       <Link
                         href={`/shop/${rel.category}/${rel.slug}/`}
-                        className="text-xs font-bold text-[#8B5A2B] hover:underline"
+                        className="text-xs font-bold text-[#965B29] hover:underline"
                       >
                         View Kitten →
                       </Link>

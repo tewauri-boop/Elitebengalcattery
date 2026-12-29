@@ -12,7 +12,7 @@ const ANNOUNCEMENTS = [
   },
   {
     icon: Sparkles,
-    text: '💎 Save 10% Instantly When Reserving with Bitcoin or USDT Cryptocurrency',
+    text: '✨ Purebred TICA Bengal Kittens — Transparent Pricing $500–$1,500 USD',
     href: '/shop/',
   },
   {
@@ -42,25 +42,25 @@ export default function AnnouncementBar() {
   const Icon = current.icon;
 
   return (
-    <div className="bg-[#171513] text-[#FAF7F2] text-xs py-2 px-4 border-b border-[#2C2723] overflow-hidden">
+    <div className="bg-[#11171A] text-[#F4F7F9] text-xs py-2 px-4 border-b border-[#2B373E] overflow-hidden">
       <div className="max-w-7xl mx-auto flex items-center justify-center">
         {current.external ? (
           <a
             href={current.href}
             target="_blank"
             rel="noopener noreferrer"
-            className="flex items-center gap-2 hover:text-[#D4AF37] transition-colors truncate text-center"
+            className="flex items-center gap-2 hover:text-[#E1BA84] transition-colors truncate text-center"
           >
-            <Icon className="w-3.5 h-3.5 text-[#D4AF37] shrink-0" />
-            <span className="truncate tracking-wide">{current.text}</span>
+            <Icon className="w-3.5 h-3.5 text-[#88B4C8] shrink-0" />
+            <span className="truncate tracking-wide font-medium">{current.text}</span>
           </a>
         ) : (
           <Link
             href={current.href}
-            className="flex items-center gap-2 hover:text-[#D4AF37] transition-colors truncate text-center"
+            className="flex items-center gap-2 hover:text-[#E1BA84] transition-colors truncate text-center"
           >
-            <Icon className="w-3.5 h-3.5 text-[#D4AF37] shrink-0" />
-            <span className="truncate tracking-wide">{current.text}</span>
+            <Icon className="w-3.5 h-3.5 text-[#88B4C8] shrink-0" />
+            <span className="truncate tracking-wide font-medium">{current.text}</span>
           </Link>
         )}
       </div>

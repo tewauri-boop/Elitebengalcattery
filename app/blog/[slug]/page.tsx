@@ -17,7 +17,7 @@ function renderFormattedText(text: string) {
   return parts.map((part, idx) => {
     if (part.startsWith('**') && part.endsWith('**')) {
       return (
-        <strong key={idx} className="font-semibold text-[#1E1B18]">
+        <strong key={idx} className="font-semibold text-[#182026]">
           {part.slice(2, -2)}
         </strong>
       );
@@ -43,7 +43,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   return {
     title: seoTitle,
     description: post.excerpt,
-    keywords: [...SEO.primaryKeywords, ...SEO.usaKeywords],
+    keywords: [...SEO.primaryKeywords, ...SEO.usaKeywords, ...SEO.findKeywords],
     openGraph: {
       type: 'article',
       locale: 'en_US',
@@ -60,6 +60,9 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     },
     alternates: {
       canonical: `https://${SITE.domain}/blog/${post.slug}/`,
+      languages: {
+        'en-US': `https://${SITE.domain}/blog/${post.slug}/`,
+      },
     },
     other: {
       'og:updated_time': new Date().toISOString(),
@@ -87,9 +90,14 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
       datePublished: `${post.date}T08:00:00Z`,
       dateModified: new Date().toISOString(),
       inLanguage: 'en-US',
-      keywords: [...SEO.primaryKeywords, ...SEO.usaKeywords].join(', '),
+      keywords: [...SEO.primaryKeywords, ...SEO.usaKeywords, ...SEO.findKeywords].join(', '),
       about: [
+        { '@type': 'Thing', name: 'Bengal Kittens for Sale' },
         { '@type': 'Thing', name: 'Bengal Cats and Kittens for Sale' },
+        { '@type': 'Thing', name: 'Bengal Cat Price' },
+        { '@type': 'Thing', name: 'How Much Are Bengal Kittens' },
+        { '@type': 'Thing', name: 'Bengal Kitten Buy' },
+        { '@type': 'Thing', name: 'Domestic Cats Bengal' },
         { '@type': 'Thing', name: 'How to Adopt a Bengal Cat' },
         { '@type': 'Thing', name: 'Snow Bengal Cats' },
         { '@type': 'Thing', name: 'Bengal Cats Breeder' },
@@ -136,15 +144,15 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
   ];
 
   return (
-    <main id="main" className="py-12 bg-[#FAF7F2]">
+    <main id="main" className="py-12 bg-[#F4F7F9]">
       <JsonLd data={blogSchema} />
 
       <article className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
         {/* Breadcrumb Navigation */}
         <nav className="flex items-center gap-2 text-xs text-gray-500" aria-label="Breadcrumb">
-          <Link href="/" className="hover:text-[#8B5A2B]">Home</Link>
+          <Link href="/" className="hover:text-[#965B29]">Home</Link>
           <span>/</span>
-          <Link href="/blog/" className="hover:text-[#8B5A2B]">Blog</Link>
+          <Link href="/blog/" className="hover:text-[#965B29]">Blog</Link>
           <span>/</span>
           <span className="text-gray-900 font-medium truncate max-w-xs">{post.title}</span>
         </nav>
@@ -152,7 +160,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
         {/* Article Header: EXACTLY ONE H1 ON THIS PAGE */}
         <header className="space-y-4">
           <div className="flex items-center gap-3 text-xs text-gray-500">
-            <span className="px-3 py-1 bg-[#8B5A2B]/10 text-[#8B5A2B] rounded-full font-semibold uppercase tracking-wider">
+            <span className="px-3 py-1 bg-[#965B29]/10 text-[#965B29] rounded-full font-semibold uppercase tracking-wider">
               {post.category}
             </span>
             <span className="flex items-center gap-1">
@@ -166,7 +174,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
             </span>
           </div>
 
-          <h1 className="font-serif text-3xl sm:text-5xl font-bold text-[#1E1B18] tracking-tight leading-tight">
+          <h1 className="font-serif text-3xl sm:text-5xl font-bold text-[#182026] tracking-tight leading-tight">
             {post.title}
           </h1>
 
@@ -176,7 +184,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
         </header>
 
         {/* Featured Image (4:3 frame) */}
-        <div className="product-frame rounded-3xl overflow-hidden border border-[#E6E0D6] shadow-xl relative bg-gray-100">
+        <div className="product-frame rounded-3xl overflow-hidden border border-[#E8EEF2] shadow-xl relative bg-gray-100">
           <SmartImage
             src={post.image}
             alt={post.title}
@@ -187,7 +195,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
         </div>
 
         {/* Content Body */}
-        <div className="bg-white rounded-3xl p-8 sm:p-12 border border-[#E6E0D6] shadow-sm space-y-6 text-gray-700 leading-relaxed">
+        <div className="bg-white rounded-3xl p-8 sm:p-12 border border-[#E8EEF2] shadow-sm space-y-6 text-gray-700 leading-relaxed">
           {contentBlocks.map((block, idx) => {
             if (block.startsWith('### ')) {
               const lines = block.split('\n');
@@ -199,7 +207,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
 
               return (
                 <div key={idx} className="space-y-3 pt-2">
-                  <h2 className="font-serif text-2xl font-bold text-[#1E1B18]">
+                  <h2 className="font-serif text-2xl font-bold text-[#182026]">
                     {heading}
                   </h2>
                   {isBulletList ? (
@@ -224,28 +232,28 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
             return <p key={idx}>{renderFormattedText(block)}</p>;
           })}
 
-          <div className="p-6 bg-[#FAF7F2] rounded-2xl border border-[#E6E0D6] space-y-3 mt-4">
-            <h3 className="font-serif text-lg font-bold text-[#1E1B18] flex items-center gap-2">
-              <Sparkles className="w-4 h-4 text-[#8B5A2B]" />
-              USA Bengal Buyer & Wellness Checklist
+          <div className="p-6 bg-[#F4F7F9] rounded-2xl border border-[#E8EEF2] space-y-3 mt-4">
+            <h3 className="font-serif text-lg font-bold text-[#182026] flex items-center gap-2">
+              <Sparkles className="w-4 h-4 text-[#965B29]" />
+              USA Bengal Buyer &amp; Wellness Checklist
             </h3>
             <ul className="list-disc list-inside space-y-2 text-sm text-gray-600">
               <li>Verify a two-year written congenital warranty plus PK-Def, PRA-b, and parent HCM screening records.</li>
-              <li>Compare transparent Bengal cats price tiers ($700–$2,000 USD) across Brown Rosetted, Silver, and Snow Bengal cats.</li>
-              <li>Provide vertical cat trees and high-protein, grain-free nutrition formulated for active Bengals.</li>
-              <li>Confirm TICA registration documentation and complimentary 50-state in-cabin flight nanny delivery.</li>
+              <li>Compare transparent Bengal cat price tiers ($500–$1,500 USD) across Brown Rosetted, Silver, and Snow Bengal cats.</li>
+              <li>Provide vertical cat trees and high-protein, grain-free nutrition tailored for energetic domestic cats Bengal companions.</li>
+              <li>Confirm TICA registration paperwork and complimentary 50-state in-cabin US flight nanny delivery.</li>
             </ul>
           </div>
 
           {/* Internal Linking Box */}
           <div className="pt-6 border-t border-gray-100 flex flex-col sm:flex-row items-center justify-between gap-4">
             <div>
-              <span className="text-xs text-gray-500 uppercase tracking-wider block font-semibold">Ready to Buy a Bengal Cat?</span>
-              <span className="text-sm font-bold text-[#1E1B18]">Explore our available Bengal cats and kittens for sale ($700–$2,000) with free US delivery.</span>
+              <span className="text-xs text-gray-500 uppercase tracking-wider block font-semibold">Ready for Your Bengal Kitten Buy?</span>
+              <span className="text-sm font-bold text-[#182026]">Explore our available Bengal cats and kittens for sale ($500–$1,500) with free US delivery.</span>
             </div>
             <Link
               href="/shop/"
-              className="px-5 py-2.5 bg-[#8B5A2B] hover:bg-[#A06933] text-white text-xs font-semibold rounded-xl transition-colors shadow-sm shrink-0"
+              className="px-5 py-2.5 bg-[#965B29] hover:bg-[#7A481E] text-white text-xs font-semibold rounded-xl transition-colors shadow-sm shrink-0"
             >
               Browse Kittens →
             </Link>
@@ -256,7 +264,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
         <div className="text-center pt-4">
           <Link
             href="/blog/"
-            className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#8B5A2B] hover:underline"
+            className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#965B29] hover:underline"
           >
             <ArrowLeft className="w-4 h-4" />
             <span>Back to All Articles</span>

@@ -31,5 +31,5 @@ Never hand-edit generated files (llms.txt, .well-known/*, vercel.json) — edit 
 - Registration: TICA (The International Cat Association)
 - Delivery: Nationwide in-cabin white-glove flight pet nanny delivery included
 - Health Guarantee: 2-Year Congenital Warranty, PK-Def & PRA-b clear parentage, annual cardiologist HCM scans
-- Payment: Zelle, Cash App, PayPal, Chime, crypto (10% discount on BTC/USDT), bank wire, gift cards
+- Payment: Zelle, Cash App, PayPal, Chime, bank wire transfer, certified gift cards
 - Order Rules: $500 reservation deposit; free courier delivery

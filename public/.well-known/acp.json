@@ -24,8 +24,6 @@
       "Cash App",
       "PayPal",
       "Chime",
-      "crypto-BTC",
-      "crypto-USDT",
       "Bank Wire Transfer",
       "Certified Gift Cards"
     ],
@@ -40,7 +38,7 @@
   "legal": {
     "age_restriction": "none",
     "region": "United States",
-    "ships_to": "United States (Nationwide Courier)",
+    "ships_to": "United States (50-State In-Cabin Flight Nanny Courier)",
     "product_type": "Purebred Bengal Kittens",
     "compliance": "TICA Registered Ethical Cattery"
   }

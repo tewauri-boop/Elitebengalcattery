@@ -24,8 +24,6 @@ interface CartContextType {
   clearCart: () => void;
   totalCount: number;
   subtotal: number;
-  cryptoDiscountAmount: number;
-  cryptoTotal: number;
 }
 
 const CartContext = createContext<CartContextType | undefined>(undefined);
@@ -100,8 +98,6 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
   const activeItems = isClient ? items : [];
   const totalCount = activeItems.reduce((sum, item) => sum + item.quantity, 0);
   const subtotal = activeItems.reduce((sum, item) => sum + item.price * item.quantity, 0);
-  const cryptoDiscountAmount = Math.round(subtotal * 0.1);
-  const cryptoTotal = subtotal - cryptoDiscountAmount;
 
   return (
     <CartContext.Provider
@@ -116,8 +112,6 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
         clearCart,
         totalCount,
         subtotal,
-        cryptoDiscountAmount,
-        cryptoTotal,
       }}
     >
       {children}

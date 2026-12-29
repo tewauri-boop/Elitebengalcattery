@@ -18,8 +18,10 @@ export async function POST(request) {
         // Safe pending fallback
         return Response.json({
           success: true,
-          mode: 'pending_redirect',
-          message: 'Inquiry received. Live delivery and concierge available via WhatsApp.',
+          mode: 'direct_contact',
+          message: 'Please send your inquiry directly via WhatsApp or Email.',
+          whatsappUrl: `https://wa.me/${CONTACT.whatsappRaw}?text=${encodeURIComponent(`Hello! My name is ${name}. ${kitten ? `Kitten: ${kitten}. ` : ''}${message || ''}`)}`,
+          emailUrl: `mailto:${CONTACT.email}?subject=${encodeURIComponent(`Kitten Inquiry from ${name}`)}&body=${encodeURIComponent(`Name: ${name}\nEmail: ${email}\nPhone: ${phone || 'N/A'}\nKitten: ${kitten || 'General Inquiry'}\n\n${message || ''}`)}`,
         });
       }
 

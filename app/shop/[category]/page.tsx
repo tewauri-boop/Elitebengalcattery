@@ -3,58 +3,69 @@ import Link from 'next/link';
 import { SITE, SEO, CATEGORIES, PRODUCTS, CONTACT } from '@/src/config/site.js';
 import SmartImage from '@/components/SmartImage';
 import JsonLd from '@/components/JsonLd';
-import { MessageSquare, ArrowLeft, ArrowRight, ShieldCheck, Sparkles } from 'lucide-react';
+import { MessageSquare, Mail, ArrowLeft, ShieldCheck, Sparkles } from 'lucide-react';
 
 const CATEGORY_SEO: Record<string, { title: string; description: string; keywords: string[]; heading: string }> = {
   'brown-rosetted': {
-    title: 'Brown Rosetted Bengals for Sale',
+    title: 'Leopard Bengal Kittens for Sale',
     description:
-      'Explore Brown Rosetted Bengal kittens for sale ($950–$2,000). High-contrast glittered Bengals for sale from a TICA USA Bengal cats breeder with delivery.',
+      'Explore leopard Bengal kittens for sale ($700–$1,500). Compare leopard Bengal cat price tiers with free delivery to Ohio, Florida, NYC & USA.',
     keywords: [
-      'bengal cats and kittens for sale',
-      'bengals for sale',
-      'brown rosetted bengal kittens',
+      'bengal kittens for sale near me',
+      'leopard bengal kittens',
+      'leopard bengal cat price',
       'bengal kittens for sale',
-      'buy a bengal cat',
+      'bengal cats and kittens for sale',
+      'bengal kitty cats',
+      'bengal kittens price',
+      'brown rosetted bengal kittens',
     ],
-    heading: 'Brown Rosetted Bengal Kittens for Sale',
+    heading: 'Leopard & Brown Rosetted Bengal Kittens for Sale',
   },
   'snow-bengals': {
-    title: 'Snow Bengal Cats & Kittens for Sale',
+    title: 'Snow & White Bengal Kittens',
     description:
-      'Shop rare blue-eyed Snow Bengal cats & kittens for sale ($1,150–$1,750). Seal Lynx Point & Snow Mink Bengals from our USA Bengal cats breeder.',
+      'Shop blue-eyed snow Bengal kittens for sale & white Bengal kittens for sale ($850–$1,300). Delivered free to FL, NY, NYC, Ohio & all USA.',
     keywords: [
+      'bengal kittens for sale near me',
+      'snow bengal kittens for sale',
+      'snow bengal kittens for sa',
+      'white bengal kittens for sale',
       'snow bengal cats',
-      'snow lynx bengal cats for sale',
       'bengal kittens near me',
-      'bengal cats for adoption',
-      'bengal kittens for sale',
+      'bengal cat price',
+      'snow lynx bengal cats for sale',
     ],
-    heading: 'Snow Bengal Cats & Kittens for Sale',
+    heading: 'Snow & White Bengal Kittens for Sale',
   },
   'silver-charcoal': {
-    title: 'Silver & Charcoal Bengals for Sale',
+    title: 'Silver & Black Bengal Kittens',
     description:
-      'Discover pure Silver and Charcoal Bengal kittens for sale ($700–$1,550). Zero-tarnish coats, DNA clear parents & free US near-me flight delivery.',
+      'Find silver Bengal kittens for sale & black Bengal kittens for sale ($500–$1,150). Purebred domestic cats Bengal with free 50-state US delivery.',
     keywords: [
-      'bengal cats near me for sale',
+      'bengal kittens for sale near me',
       'silver bengal kittens for sale',
+      'black bengal kittens for sale',
+      'bengal cats for sale',
+      'bengal cats near me',
+      'domestic cats bengal',
+      'bengal cat price',
       'charcoal bengal kittens',
-      'bengal cats price',
-      'bengals for sale',
     ],
-    heading: 'Silver & Charcoal Bengal Kittens for Sale',
+    heading: 'Silver & Black Charcoal Bengal Kittens for Sale',
   },
   'breeding-rights': {
-    title: 'Bengal Breeding Rights & Show Cats',
+    title: 'Bengal Cat Breeders Near Me',
     description:
-      'TICA Bengal breeding and show rights prospects ($1,900+). Full DNA health panels, 5-generation pedigree & ethical US Bengal cats breeder placement.',
+      'TICA Bengal cat breeders near me offering breeding & show rights ($1,400+). Verified DNA panels, pedigrees & free 50-state US flight delivery.',
     keywords: [
+      'bengal cat breeders near me',
+      'where to buy bengal kittens',
       'bengal cats breeder',
       'tica registered bengal breeder usa',
-      'buy a bengal cat',
-      'bengal cats and kittens for sale',
-      'bengal cats price',
+      'adopting bengal cats',
+      'bengal kittens for adoption near me',
+      'bengal cat price',
     ],
     heading: 'TICA Bengal Breeding & Show Rights',
   },
@@ -75,12 +86,14 @@ export async function generateMetadata({ params }: { params: Promise<{ category:
   const title = seo ? seo.title : `${category.shortName} Bengals for Sale`;
   const description = seo
     ? seo.description
-    : `Shop ${category.name} from a TICA-registered USA Bengal cats breeder ($700–$2,000) with DNA clearances and complimentary US flight delivery.`;
+    : `Shop ${category.name} from a TICA-registered USA Bengal cats breeder ($500–$1,500) with DNA clearances and free 50-state flight delivery.`;
 
   return {
     title,
     description,
-    keywords: seo ? [...seo.keywords, ...SEO.primaryKeywords] : SEO.primaryKeywords,
+    keywords: seo
+      ? [...seo.keywords, ...SEO.primaryKeywords, ...SEO.usaKeywords, ...SEO.findKeywords]
+      : [...SEO.primaryKeywords, ...SEO.usaKeywords, ...SEO.findKeywords],
     openGraph: {
       title: `${title} | ${SITE.name}`,
       description,
@@ -96,6 +109,9 @@ export async function generateMetadata({ params }: { params: Promise<{ category:
     },
     alternates: {
       canonical: `https://${SITE.domain}/shop/${category.slug}/`,
+      languages: {
+        'en-US': `https://${SITE.domain}/shop/${category.slug}/`,
+      },
     },
     other: {
       'og:updated_time': new Date().toISOString(),
@@ -121,7 +137,7 @@ export default async function CategoryPage({ params }: { params: Promise<{ categ
       name: seo ? seo.heading : category.name,
       description: seo ? seo.description : category.description,
       url: `https://${SITE.domain}/shop/${category.slug}/`,
-      keywords: (seo ? seo.keywords : SEO.primaryKeywords).join(', '),
+      keywords: (seo ? [...seo.keywords, ...SEO.usaKeywords, ...SEO.findKeywords] : [...SEO.primaryKeywords, ...SEO.usaKeywords, ...SEO.findKeywords]).join(', '),
       mainEntity: {
         '@type': 'ItemList',
         numberOfItems: categoryProducts.length,
@@ -138,6 +154,7 @@ export default async function CategoryPage({ params }: { params: Promise<{ categ
               priceCurrency: SITE.currency,
               price: p.price,
               availability: 'https://schema.org/InStock',
+              areaServed: { '@type': 'Country', name: 'United States' },
               url: `https://${SITE.domain}/shop/${p.category}/${p.slug}/`,
             },
           },
@@ -171,44 +188,44 @@ export default async function CategoryPage({ params }: { params: Promise<{ categ
   ];
 
   return (
-    <main id="main" className="py-12 bg-[#FAF7F2]">
+    <main id="main" className="py-12 bg-[#F4F7F9]">
       <JsonLd data={categorySchema} />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Breadcrumb Links */}
-        <nav className="flex items-center gap-2 text-xs text-gray-500 mb-8" aria-label="Breadcrumbs">
-          <Link href="/" className="hover:text-[#8B5A2B]">Home</Link>
+        <nav className="flex items-center gap-2 text-xs text-[#52636E] mb-8" aria-label="Breadcrumbs">
+          <Link href="/" className="hover:text-[#965B29]">Home</Link>
           <span>/</span>
-          <Link href="/shop/" className="hover:text-[#8B5A2B]">Shop</Link>
+          <Link href="/shop/" className="hover:text-[#965B29]">Shop</Link>
           <span>/</span>
-          <span className="text-gray-900 font-medium">{category.name}</span>
+          <span className="text-[#161E22] font-medium">{category.name}</span>
         </nav>
 
         {/* Category Header: EXACTLY ONE H1 */}
-        <div className="bg-white rounded-3xl p-8 sm:p-12 border border-[#E6E0D6] shadow-sm mb-12">
+        <div className="bg-[#FFFFFF] rounded-3xl p-8 sm:p-12 border border-[#D4DCE2] shadow-xs mb-12">
           <div className="max-w-3xl">
-            <span className="text-xs uppercase font-bold tracking-widest text-[#8B5A2B]">
+            <span className="text-xs uppercase font-bold tracking-[0.16em] text-[#965B29]">
               Pedigreed USA Bengal Bloodline
             </span>
-            <h1 className="font-serif text-3xl sm:text-5xl font-bold text-[#1E1B18] mt-2 mb-4">
+            <h1 className="font-serif text-3xl sm:text-5xl font-bold text-[#161E22] mt-2 mb-4">
               {seo ? seo.heading : category.name}
             </h1>
-            <p className="text-sm sm:text-base text-gray-600 leading-relaxed">
+            <p className="text-sm sm:text-base text-[#4A5963] leading-relaxed">
               {category.description}
             </p>
 
-            <div className="mt-6 flex flex-wrap gap-4 text-xs text-gray-600">
-              <span className="inline-flex items-center gap-1.5 px-3 py-1 bg-[#FAF7F2] rounded-full border border-[#E6E0D6]">
-                <ShieldCheck className="w-3.5 h-3.5 text-[#8B5A2B]" />
-                PK-Def & PRA-b Clear
+            <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs font-medium text-[#3A4951]">
+              <span className="inline-flex items-center gap-1.5">
+                <ShieldCheck className="w-3.5 h-3.5 text-[#965B29]" />
+                PK-Def &amp; PRA-b Clear
               </span>
-              <span className="inline-flex items-center gap-1.5 px-3 py-1 bg-[#FAF7F2] rounded-full border border-[#E6E0D6]">
-                <Sparkles className="w-3.5 h-3.5 text-[#8B5A2B]" />
-                10% Crypto Discount
+              <span aria-hidden="true" className="text-[#D4DCE2]">·</span>
+              <span className="inline-flex items-center gap-1.5">
+                <Sparkles className="w-3.5 h-3.5 text-[#965B29]" />
+                TICA Registered Pedigree
               </span>
-              <span className="inline-flex items-center gap-1.5 px-3 py-1 bg-[#FAF7F2] rounded-full border border-[#E6E0D6]">
-                ✈️ Free Flight Courier
-              </span>
+              <span aria-hidden="true" className="text-[#D4DCE2]">·</span>
+              <span>Free 50-State US Flight Nanny</span>
             </div>
           </div>
         </div>
@@ -218,9 +235,9 @@ export default async function CategoryPage({ params }: { params: Promise<{ categ
           {categoryProducts.map((kitten) => (
             <div
               key={kitten.slug}
-              className="bg-white rounded-2xl border border-[#E6E0D6] shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col overflow-hidden group"
+              className="bg-[#FFFFFF] rounded-2xl border border-[#D4DCE2] shadow-xs hover:shadow-xl hover:-translate-y-0.5 transition-all duration-300 flex flex-col overflow-hidden group"
             >
-              <div className="product-frame relative bg-gray-100">
+              <div className="product-frame relative">
                 <SmartImage
                   src={kitten.images[0]}
                   alt={`${kitten.name} - ${category.name}`}
@@ -228,52 +245,61 @@ export default async function CategoryPage({ params }: { params: Promise<{ categ
                   className="object-cover group-hover:scale-105 transition-transform duration-500"
                 />
                 {kitten.badge && (
-                  <span className="absolute top-3 left-3 bg-[#171513]/90 backdrop-blur-md text-[#D4AF37] text-[11px] font-bold px-2.5 py-1 rounded-full uppercase tracking-wider shadow-sm">
+                  <span className="absolute top-3 left-3 bg-[#11171A]/90 backdrop-blur-md text-[#E1BA84] text-[11px] font-semibold px-2.5 py-1 rounded-md tracking-wide shadow-xs">
                     {kitten.badge}
                   </span>
                 )}
-                <span className="absolute bottom-3 right-3 bg-white/95 backdrop-blur-md text-[#1E1B18] text-xs font-bold px-2.5 py-1 rounded-md shadow-sm">
+                <span className="absolute bottom-3 right-3 bg-[#FFFFFF]/95 backdrop-blur-md text-[#161E22] text-xs font-bold px-2.5 py-1 rounded-md shadow-xs tabular-nums">
                   ${kitten.price.toLocaleString()} USD
                 </span>
               </div>
 
               <div className="p-5 flex-1 flex flex-col justify-between">
                 <div className="space-y-2">
-                  <div className="flex items-center justify-between text-[11px] text-gray-500">
-                    <span className="uppercase tracking-wider text-[#8B5A2B] font-semibold">
-                      {kitten.gender} • {kitten.dob}
+                  <div className="flex items-center justify-between gap-2 text-xs text-[#52636E]">
+                    <span className="text-[#965B29] font-semibold truncate">
+                      {kitten.gender} · {kitten.dob}
                     </span>
-                    <span className="truncate max-w-[55%] text-right">{kitten.colorPattern}</span>
+                    <span className="truncate max-w-[50%] text-right">{kitten.colorPattern}</span>
                   </div>
 
-                  <h2 className="font-serif text-base font-bold text-[#1E1B18] group-hover:text-[#8B5A2B] transition-colors">
+                  <h2 className="font-serif text-lg font-bold text-[#161E22] group-hover:text-[#965B29] transition-colors leading-snug">
                     <Link href={`/shop/${kitten.category}/${kitten.slug}/`}>
                       {kitten.name}
                     </Link>
                   </h2>
 
-                  <p className="text-xs text-gray-500 line-clamp-3 leading-relaxed">
+                  <p className="text-xs text-[#4A5963] line-clamp-3 leading-relaxed">
                     {kitten.shortDescription}
                   </p>
                 </div>
 
-                <div className="mt-5 pt-4 border-t border-gray-100 flex items-center justify-between">
+                <div className="mt-5 pt-4 border-t border-[#E8EEF2] flex items-center justify-between gap-2">
                   <Link
                     href={`/shop/${kitten.category}/${kitten.slug}/`}
-                    className="text-xs font-bold text-gray-700 hover:text-[#8B5A2B] transition-colors"
+                    className="text-xs font-bold text-[#161E22] hover:text-[#965B29] transition-colors"
                   >
                     View Kitten →
                   </Link>
 
-                  <a
-                    href={`https://wa.me/${CONTACT.whatsappRaw}?text=${encodeURIComponent(`Hello! I want to inquire about ${kitten.name} ($${kitten.price.toLocaleString()} USD).`)}`}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="px-3 py-1.5 bg-[#25D366] hover:bg-[#1EBE5D] text-white text-xs font-semibold rounded-lg shadow-sm flex items-center gap-1 transition-colors"
-                  >
-                    <MessageSquare className="w-3.5 h-3.5" />
-                    <span>Reserve</span>
-                  </a>
+                  <div className="flex items-center gap-1.5">
+                    <a
+                      href={`mailto:${CONTACT.email}?subject=${encodeURIComponent(`Inquiry: ${kitten.name} ($${kitten.price.toLocaleString()} USD)`)}&body=${encodeURIComponent(`Hello Elite Bengal Cattery,\n\nI would like to inquire about ${kitten.name} ($${kitten.price.toLocaleString()} USD).\n`)}`}
+                      className="p-1.5 bg-[#F4F7F9] hover:bg-[#E8EEF2] border border-[#D4DCE2] text-[#965B29] rounded-lg transition-colors shadow-xs"
+                      aria-label={`Email inquiry for ${kitten.name}`}
+                    >
+                      <Mail className="w-3.5 h-3.5" />
+                    </a>
+                    <a
+                      href={`https://wa.me/${CONTACT.whatsappRaw}?text=${encodeURIComponent(`Hello! I want to inquire about ${kitten.name} ($${kitten.price.toLocaleString()} USD).`)}`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="px-3 py-1.5 bg-[#11171A] hover:bg-[#24343B] text-[#F4F7F9] text-xs font-semibold rounded-lg shadow-xs flex items-center gap-1.5 transition-colors"
+                    >
+                      <MessageSquare className="w-3.5 h-3.5 text-[#25D366]" />
+                      <span>WhatsApp</span>
+                    </a>
+                  </div>
                 </div>
               </div>
             </div>
@@ -284,7 +310,7 @@ export default async function CategoryPage({ params }: { params: Promise<{ categ
         <div className="mt-12 text-center">
           <Link
             href="/shop/"
-            className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#8B5A2B] hover:underline"
+            className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#965B29] hover:text-[#161E22] hover:underline"
           >
             <ArrowLeft className="w-4 h-4" />
             <span>View All Kitten Categories</span>

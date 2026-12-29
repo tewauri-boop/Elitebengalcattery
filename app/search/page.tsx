@@ -4,27 +4,30 @@ import SearchClient from './SearchClient';
 import { Suspense } from 'react';
 
 export const metadata = {
-  title: 'Search Bengals & Kittens for Sale',
+  title: 'Find & Search Bengal Kittens USA',
   description:
-    'Search available purebred Bengal cats and kittens for sale, Snow Bengal cats, coat colors, prices ($700–$2,000), and USA adoption guides.',
-  keywords: [...SEO.primaryKeywords, ...SEO.usaKeywords],
+    'Find Bengal kittens ready now ($500–$1,500 Bengal cat price). Search Snow Bengals, Brown Rosetted, Silver & domestic cats Bengal guides in the USA.',
+  keywords: [...SEO.primaryKeywords, ...SEO.usaKeywords, ...SEO.findKeywords],
   openGraph: {
-    title: 'Search Bengals & Kittens for Sale | Elite Bengal Cattery',
+    title: 'Find & Search Bengal Kittens USA | Elite Bengal Cattery',
     description:
-      'Search available purebred Bengal cats and kittens for sale, Snow Bengal cats, coat colors, prices ($700–$2,000), and USA adoption guides.',
+      'Find Bengal kittens ready now ($500–$1,500 Bengal cat price). Search Snow Bengals, Brown Rosetted, Silver & domestic cats Bengal guides in the USA.',
     url: `https://${SITE.domain}/search/`,
     locale: 'en_US',
     images: [{ url: '/images/bengal_hero_kittens.jpg' }],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Search Bengals & Kittens for Sale | Elite Bengal Cattery',
+    title: 'Find & Search Bengal Kittens USA | Elite Bengal Cattery',
     description:
-      'Find Bengal kittens for sale, Snow Bengal cats, and USA buyer guides by color, gender, or price ($700–$2,000).',
+      'Find Bengal kittens for sale, Bengal cat price ($500–$1,500), and USA adoption guides by coat pattern, age, or gender.',
     images: ['/images/bengal_hero_kittens.jpg'],
   },
   alternates: {
     canonical: `https://${SITE.domain}/search/`,
+    languages: {
+      'en-US': `https://${SITE.domain}/search/`,
+    },
   },
   other: {
     'og:updated_time': new Date().toISOString(),
@@ -35,8 +38,9 @@ export default function SearchPage() {
   const searchSchema = {
     '@context': 'https://schema.org',
     '@type': 'SearchResultsPage',
-    name: 'Search Elite Bengal Cattery',
+    name: 'Find Bengal Kittens — Elite Bengal Cattery Search',
     url: `https://${SITE.domain}/search/`,
+    keywords: [...SEO.primaryKeywords, ...SEO.usaKeywords, ...SEO.findKeywords].join(', '),
   };
 
   return (

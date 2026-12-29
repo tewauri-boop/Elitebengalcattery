@@ -232,8 +232,7 @@ export async function POST(req) {
                       deposit: '$500 reservation deposit holds any available kitten. Balance due on delivery.',
                       healthGuarantee: '2-Year Congenital & Hereditary Genetic Health Guarantee. 100% negative for PK-Def, PRA-b, and regular echocardiogram heart screenings.',
                       paymentMethods: SHOP.paymentMethods,
-                      cryptoDiscount: `${SHOP.cryptoDiscount}% instant discount on Bitcoin, USDT, and crypto transactions.`,
-                      orderingModel: 'Human-in-the-loop assisted reservation via WhatsApp or reservation form. Never automated payment capture.',
+                      orderingModel: 'Human-in-the-loop assisted reservation via WhatsApp or email. Never automated payment capture.',
                     },
                     null,
                     2

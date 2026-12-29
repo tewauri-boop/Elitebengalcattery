@@ -7,7 +7,7 @@ Ethically bred purebred Bengal kittens with exceptional wild rosetting, champion
 - **Mobile-First Experience**: Designed and verified for ~380px viewports with zero horizontal scrolling.
 - **Single Source of Truth**: `src/config/site.js` powers all pages, metadata, JSON-LD, agent files, and sitemaps.
 - **Agent-Ready Architecture**: Full static agent protocol files A–N (`llms.txt`, `auth.md`, `.well-known/*`, `webmcp.js`) + live MCP Streamable HTTP server (`/api/mcp`).
-- **Real-Time Client Cart**: LocalStorage cart drawer (`mm-cart`) with instant 10% crypto discount calculation, reservation deposit logic, and direct WhatsApp concierge integration.
+- **Real-Time Client Cart**: LocalStorage cart drawer (`mm-cart`) with reservation deposit logic and direct WhatsApp and email integration.
 - **Complete Schema**: `Store`, `Organization`, `Product`, `Offer`, `BreadcrumbList`, `BlogPosting`, `FAQPage`, and real `SearchAction` linked to `/search/`.
 - **Pre-Ship Crosscheck**: Automated verification script (`npm run crosscheck`) checking compliance, zero drift, and structural integrity.
 

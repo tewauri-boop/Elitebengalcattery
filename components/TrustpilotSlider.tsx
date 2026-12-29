@@ -22,10 +22,10 @@ interface TrustpilotSliderProps {
 }
 
 function getStarTileColor(rating: number): string {
-  if (rating >= 5) return 'bg-[#00B67A]';
-  if (rating === 4) return 'bg-[#73CF11]';
-  if (rating === 3) return 'bg-[#FFCE00]';
-  if (rating === 2) return 'bg-[#FF8622]';
+  if (rating >= 4.5) return 'bg-[#00B67A]';
+  if (rating >= 4) return 'bg-[#73CF11]';
+  if (rating >= 3) return 'bg-[#FFCE00]';
+  if (rating >= 2) return 'bg-[#FF8622]';
   return 'bg-[#FF3722]';
 }
 
@@ -138,7 +138,7 @@ export default function TrustpilotSlider({ reviews }: TrustpilotSliderProps) {
   return (
     <div className="space-y-8">
       {/* Trustpilot TrustBox Summary Bar */}
-      <div className="bg-[#FAF7F2] rounded-3xl border border-[#E6E0D6] p-6 sm:p-8 shadow-xs">
+      <div className="bg-[#F4F7F9] rounded-3xl border border-[#00B67A]/35 p-6 sm:p-8 shadow-xs">
         <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
           {/* Left: Trustpilot Wordmark & Overall Score */}
           <div className="flex flex-col sm:flex-row sm:items-center gap-4 sm:gap-6">
@@ -147,25 +147,28 @@ export default function TrustpilotSlider({ reviews }: TrustpilotSliderProps) {
                 <Star className="w-5 h-5 text-white fill-white" />
               </span>
               <div>
-                <div className="text-lg font-extrabold tracking-tight text-[#1E1B18] leading-none">
+                <div className="text-lg font-extrabold tracking-tight text-[#182026] leading-none">
                   Trustpilot
                 </div>
-                <div className="text-[11px] font-medium text-gray-500 mt-1">
+                <div className="text-[11px] font-medium text-[#007A52] mt-1">
                   Verified Adopter Feedback
                 </div>
               </div>
             </div>
 
-            <div className="hidden sm:block h-10 w-px bg-[#E6E0D6]" aria-hidden="true" />
+            <div className="hidden sm:block h-10 w-px bg-[#E8EEF2]" aria-hidden="true" />
 
-            <div className="space-y-1">
-              <div className="flex items-center gap-2.5">
-                <span className="text-base font-bold text-[#1E1B18]">Excellent</span>
+            <div className="space-y-1.5">
+              <div className="flex flex-wrap items-center gap-2.5">
+                <span className="text-base font-bold text-[#007A52]">Excellent</span>
                 <TrustpilotStars rating={Number(averageScore)} size="md" />
+                <span className="inline-flex items-center px-2.5 py-0.5 rounded-md bg-[#00B67A] text-white text-xs font-bold shadow-xs">
+                  TrustScore {averageScore} / 5
+                </span>
               </div>
-              <p className="text-xs text-gray-600">
-                TrustScore <strong className="text-[#1E1B18]">{averageScore}</strong> out of 5 based on{' '}
-                <strong className="text-[#1E1B18]">{totalCount}</strong> featured Trustpilot reviews
+              <p className="text-xs text-[#007A52] font-medium">
+                TrustScore <strong className="text-[#007A52] font-bold">{averageScore}</strong> out of 5 based on{' '}
+                <strong className="text-[#182026]">{totalCount}</strong> featured Trustpilot reviews
               </p>
             </div>
           </div>
@@ -186,10 +189,10 @@ export default function TrustpilotSlider({ reviews }: TrustpilotSliderProps) {
                   className={`text-left p-2.5 rounded-xl border transition-all ${
                     selectedStar === row.stars
                       ? 'bg-white border-[#00B67A] shadow-xs'
-                      : 'bg-white/60 border-[#E6E0D6] hover:bg-white'
+                      : 'bg-white/60 border-[#E8EEF2] hover:bg-white'
                   }`}
                 >
-                  <div className="flex items-center justify-between text-xs font-bold text-[#1E1B18] mb-1.5">
+                  <div className="flex items-center justify-between text-xs font-bold text-[#182026] mb-1.5">
                     <span>{row.stars}-Star</span>
                     <span className="text-gray-500 font-semibold">{row.count}</span>
                   </div>
@@ -206,7 +209,7 @@ export default function TrustpilotSlider({ reviews }: TrustpilotSliderProps) {
         </div>
 
         {/* Filter Controls Row */}
-        <div className="mt-6 pt-5 border-t border-[#E6E0D6] flex flex-wrap items-center justify-between gap-4">
+        <div className="mt-6 pt-5 border-t border-[#E8EEF2] flex flex-wrap items-center justify-between gap-4">
           <div className="flex flex-wrap items-center gap-2" role="tablist" aria-label="Filter Trustpilot reviews by star rating">
             {[
               { key: 'all', label: `All Ratings (${totalCount})` },
@@ -224,8 +227,8 @@ export default function TrustpilotSlider({ reviews }: TrustpilotSliderProps) {
                   onClick={() => handleFilterChange(tab.key as 'all' | 5 | 4 | 3)}
                   className={`px-3.5 py-2 rounded-lg text-xs font-semibold transition-all cursor-pointer ${
                     isActive
-                      ? 'bg-[#1E1B18] text-white shadow-xs'
-                      : 'bg-white text-gray-700 border border-[#E6E0D6] hover:border-[#8B5A2B]/50'
+                      ? 'bg-[#182026] text-white shadow-xs'
+                      : 'bg-white text-gray-700 border border-[#E8EEF2] hover:border-[#965B29]/50'
                   }`}
                 >
                   {tab.label}
@@ -240,7 +243,7 @@ export default function TrustpilotSlider({ reviews }: TrustpilotSliderProps) {
               onClick={() => scrollToCard(activeIndex - 1)}
               disabled={activeIndex <= 0}
               aria-label="Previous Trustpilot review"
-              className="w-9 h-9 rounded-lg border border-[#E6E0D6] bg-white flex items-center justify-center text-[#1E1B18] hover:bg-[#FAF7F2] disabled:opacity-40 disabled:cursor-not-allowed transition-colors cursor-pointer"
+              className="w-9 h-9 rounded-lg border border-[#E8EEF2] bg-white flex items-center justify-center text-[#182026] hover:bg-[#F4F7F9] disabled:opacity-40 disabled:cursor-not-allowed transition-colors cursor-pointer"
             >
               <ChevronLeft className="w-4 h-4" />
             </button>
@@ -249,7 +252,7 @@ export default function TrustpilotSlider({ reviews }: TrustpilotSliderProps) {
               onClick={() => scrollToCard(activeIndex + 1)}
               disabled={activeIndex >= maxIndex}
               aria-label="Next Trustpilot review"
-              className="w-9 h-9 rounded-lg border border-[#E6E0D6] bg-white flex items-center justify-center text-[#1E1B18] hover:bg-[#FAF7F2] disabled:opacity-40 disabled:cursor-not-allowed transition-colors cursor-pointer"
+              className="w-9 h-9 rounded-lg border border-[#E8EEF2] bg-white flex items-center justify-center text-[#182026] hover:bg-[#F4F7F9] disabled:opacity-40 disabled:cursor-not-allowed transition-colors cursor-pointer"
             >
               <ChevronRight className="w-4 h-4" />
             </button>
@@ -266,14 +269,14 @@ export default function TrustpilotSlider({ reviews }: TrustpilotSliderProps) {
           {filteredReviews.map((review) => (
             <article
               key={review.id}
-              className="snap-start shrink-0 w-[88%] sm:w-[calc(50%-0.75rem)] lg:w-[calc(33.333%-1rem)] bg-[#FAF7F2] rounded-3xl p-6 sm:p-7 border border-[#E6E0D6] shadow-sm hover:shadow-md transition-all flex flex-col justify-between"
+              className="snap-start shrink-0 w-[88%] sm:w-[calc(50%-0.75rem)] lg:w-[calc(33.333%-1rem)] bg-[#F4F7F9] rounded-3xl p-6 sm:p-7 border border-[#E8EEF2] shadow-sm hover:shadow-md transition-all flex flex-col justify-between"
             >
               <div>
                 {/* Top Rating & Trustpilot Verified Row */}
                 <div className="flex items-center justify-between gap-2 mb-4">
                   <div className="flex items-center gap-2">
                     <TrustpilotStars rating={review.rating} />
-                    <span className="text-xs font-bold text-[#1E1B18]">{review.rating}.0</span>
+                    <span className="text-xs font-bold text-[#182026]">{review.rating}.0</span>
                   </div>
                   <span className="inline-flex items-center gap-1 text-[11px] text-[#007A52] bg-[#00B67A]/10 px-2.5 py-1 rounded-md font-semibold border border-[#00B67A]/25">
                     <CheckCircle2 className="w-3 h-3 text-[#00B67A]" />
@@ -281,7 +284,7 @@ export default function TrustpilotSlider({ reviews }: TrustpilotSliderProps) {
                   </span>
                 </div>
 
-                <h3 className="font-serif text-lg font-bold text-[#1E1B18] mb-2.5 leading-snug">
+                <h3 className="font-serif text-lg font-bold text-[#182026] mb-2.5 leading-snug">
                   &ldquo;{review.headline}&rdquo;
                 </h3>
 
@@ -290,9 +293,9 @@ export default function TrustpilotSlider({ reviews }: TrustpilotSliderProps) {
                 </p>
               </div>
 
-              <div className="pt-4 border-t border-[#E6E0D6] flex items-center gap-3">
+              <div className="pt-4 border-t border-[#E8EEF2] flex items-center gap-3">
                 <div
-                  className="w-10 h-10 rounded-full bg-[#1E1B18] text-[#FAF7F2] font-serif font-bold text-xs flex items-center justify-center shrink-0"
+                  className="w-10 h-10 rounded-full bg-[#182026] text-[#F4F7F9] font-serif font-bold text-xs flex items-center justify-center shrink-0"
                   aria-hidden="true"
                 >
                   {review.author
@@ -305,9 +308,9 @@ export default function TrustpilotSlider({ reviews }: TrustpilotSliderProps) {
                     .toUpperCase()}
                 </div>
                 <div className="text-xs min-w-0">
-                  <div className="font-bold text-[#1E1B18] text-sm truncate">{review.author}</div>
+                  <div className="font-bold text-[#182026] text-sm truncate">{review.author}</div>
                   <div className="text-gray-500 font-medium truncate">
-                    {review.location} • <span className="text-[#8B5A2B] font-semibold">{review.kittenAdopted} ({review.variety})</span>
+                    {review.location} • <span className="text-[#965B29] font-semibold">{review.kittenAdopted} ({review.variety})</span>
                   </div>
                   <div className="text-[11px] text-gray-400 mt-0.5">
                     {review.date} • Verified Order
@@ -321,9 +324,9 @@ export default function TrustpilotSlider({ reviews }: TrustpilotSliderProps) {
 
       {/* Interactive Range Slidebar Control */}
       {filteredReviews.length > 1 && (
-        <div className="bg-[#FAF7F2] rounded-2xl border border-[#E6E0D6] px-5 py-4 flex flex-col sm:flex-row sm:items-center gap-4">
+        <div className="bg-[#F4F7F9] rounded-2xl border border-[#E8EEF2] px-5 py-4 flex flex-col sm:flex-row sm:items-center gap-4">
           <div className="flex items-center justify-between sm:justify-start gap-3 shrink-0">
-            <span className="text-xs font-bold uppercase tracking-wider text-[#8B5A2B]">
+            <span className="text-xs font-bold uppercase tracking-wider text-[#965B29]">
               Slide Reviews
             </span>
             <span className="text-xs font-semibold text-gray-600">
@@ -340,7 +343,7 @@ export default function TrustpilotSlider({ reviews }: TrustpilotSliderProps) {
               value={Math.min(activeIndex, maxIndex)}
               onChange={(e) => scrollToCard(Number(e.target.value))}
               aria-label="Slide through Trustpilot reviews"
-              className="w-full h-2 bg-[#E6E0D6] rounded-lg appearance-none cursor-pointer accent-[#00B67A]"
+              className="w-full h-2 bg-[#E8EEF2] rounded-lg appearance-none cursor-pointer accent-[#00B67A]"
             />
           </div>
 
@@ -353,7 +356,7 @@ export default function TrustpilotSlider({ reviews }: TrustpilotSliderProps) {
                     onClick={() => scrollToCard(idx)}
                     aria-label={`Jump to review ${idx + 1} by ${review.author}`}
                     className={`h-2 rounded-full transition-all cursor-pointer ${
-                      idx === activeIndex ? 'w-6 bg-[#00B67A]' : 'w-2 bg-[#D4CEB8] hover:bg-[#8B5A2B]'
+                      idx === activeIndex ? 'w-6 bg-[#00B67A]' : 'w-2 bg-[#D4DCE2] hover:bg-[#965B29]'
                     }`}
                   />
                 ))
@@ -370,7 +373,7 @@ export default function TrustpilotSlider({ reviews }: TrustpilotSliderProps) {
                         filteredReviews.length
                       )}`}
                       className={`h-2 rounded-full transition-all cursor-pointer ${
-                        isCurrentPage ? 'w-6 bg-[#00B67A]' : 'w-2 bg-[#D4CEB8] hover:bg-[#8B5A2B]'
+                        isCurrentPage ? 'w-6 bg-[#00B67A]' : 'w-2 bg-[#D4DCE2] hover:bg-[#965B29]'
                       }`}
                     />
                   );

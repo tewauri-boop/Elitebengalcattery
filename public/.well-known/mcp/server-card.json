@@ -105,14 +105,12 @@
         "Cash App",
         "PayPal",
         "Chime",
-        "crypto-BTC",
-        "crypto-USDT",
         "Bank Wire Transfer",
         "Certified Gift Cards"
       ],
       "currency": "USD",
       "minimumOrder": "0",
-      "freeShipping": "Free White-Glove Pet Courier Delivery"
+      "freeShipping": "Free White-Glove 50-State US Pet Courier Delivery"
     }
   },
   "legal": {

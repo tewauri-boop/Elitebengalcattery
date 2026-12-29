@@ -28,8 +28,8 @@ export default function FaqAccordion({
 
   const cardSurface =
     variant === 'white'
-      ? 'bg-white border-[#E6E0D6] shadow-sm hover:border-[#8B5A2B]/50'
-      : 'bg-[#FAF7F2] border-[#E6E0D6] hover:border-[#8B5A2B]/50';
+      ? 'bg-[#FFFFFF] border-[#D4DCE2] shadow-xs hover:border-[#965B29]/50'
+      : 'bg-[#F4F7F9] border-[#D4DCE2] hover:border-[#965B29]/50';
 
   return (
     <div className={variant === 'white' ? 'space-y-4' : 'space-y-3'}>
@@ -42,7 +42,7 @@ export default function FaqAccordion({
           <div
             key={idx}
             className={`rounded-2xl border transition-colors ${cardSurface} ${
-              isOpen ? 'border-[#8B5A2B]/60' : ''
+              isOpen ? 'border-[#965B29]/60' : ''
             }`}
           >
             <button
@@ -51,18 +51,18 @@ export default function FaqAccordion({
               onClick={() => toggleItem(idx)}
               aria-expanded={isOpen}
               aria-controls={panelId}
-              className="w-full text-left p-5 sm:p-6 flex items-center justify-between gap-4 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C59B27] rounded-2xl"
+              className="w-full text-left p-5 sm:p-6 flex items-center justify-between gap-4 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#CFA164] rounded-2xl"
             >
-              <span className="font-serif text-base sm:text-lg font-bold text-[#1E1B18] flex items-center gap-3 leading-snug">
+              <span className="font-serif text-base sm:text-lg font-bold text-[#161E22] flex items-center gap-3 leading-snug">
                 {showNumbers && (
-                  <span className="text-xs sm:text-sm font-sans font-bold text-[#8B5A2B] bg-[#FAF7F2] border border-[#E6E0D6] px-2.5 py-0.5 rounded-md shrink-0">
-                    Q{idx + 1}
+                  <span className="text-xs sm:text-sm font-sans font-bold text-[#965B29] tabular-nums shrink-0">
+                    {String(idx + 1).padStart(2, '0')}.
                   </span>
                 )}
                 <span>{item.question}</span>
               </span>
               <ChevronDown
-                className={`w-5 h-5 text-[#8B5A2B] shrink-0 transition-transform duration-200 ${
+                className={`w-5 h-5 text-[#965B29] shrink-0 transition-transform duration-200 ${
                   isOpen ? 'rotate-180' : ''
                 }`}
                 aria-hidden="true"
@@ -82,8 +82,8 @@ export default function FaqAccordion({
                   className="overflow-hidden"
                 >
                   <div
-                    className={`px-5 sm:px-6 pb-5 sm:pb-6 pt-0 text-sm sm:text-base text-gray-600 leading-relaxed ${
-                      showNumbers ? 'sm:pl-[4.25rem]' : ''
+                    className={`px-5 sm:px-6 pb-5 sm:pb-6 pt-0 text-sm sm:text-base text-[#4A5963] leading-relaxed ${
+                      showNumbers ? 'sm:pl-[3.25rem]' : ''
                     }`}
                   >
                     {item.answer}

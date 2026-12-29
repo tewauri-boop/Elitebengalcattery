@@ -12,7 +12,7 @@
 2. **Genetic Security:** 100% parental clearance for PK-Def (N/N), PRA-b (N/N), and annual HCM echocardiograms by veterinary cardiologists.
 3. **White-Glove Delivery:** Free in-cabin flight pet nanny hand-delivery across all continental US states.
 4. **2-Year Congenital Warranty:** Comprehensive written replacement guarantee.
-5. **Modern Commerce:** Direct WhatsApp concierge reservation with a 10% instant discount for Bitcoin (BTC) and USDT payments.
+5. **Modern Commerce:** Direct WhatsApp and email reservation with a $500 deposit and complimentary flight nanny delivery.
 
 ## Site Structure & Page Inventory
 - `/` — Homepage (Hero, Trust Bar, Featured Kittens, Color Varieties, 12 Authority Signals, Adoption Guide, FAQ, CTA)

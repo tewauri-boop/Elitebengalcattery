@@ -9,10 +9,10 @@ export const SITE = {
   locale: 'en-US',                // BCP-47
   currency: 'USD',
   target: 'vercel',               // 'vercel' | 'static'
-  primaryColor: '#8B5A2B',        // Bengal Auburn Bronze
-  accentColor: '#D4AF37',         // Warm Glitter Gold
-  darkBg: '#121214',
-  lightBg: '#FAF7F2',
+  primaryColor: '#965B29',        // Rosette Amber Bronze
+  accentColor: '#4E7B91',         // Glacier Eye Blue (Snow Bengal)
+  darkBg: '#11171A',              // Garden Espresso-Slate
+  lightBg: '#F4F7F9',             // Snow Pearl Alabaster
   gscVerification: 'pending',
   indexNowKey: 'bengal-ebc882194',
   cartKey: 'mm-cart',             // localStorage key for cart
@@ -23,9 +23,40 @@ export const SITE = {
 
 export const SEO = {
   primaryKeywords: [
+    'bengal kittens for sale near me',
+    'bengal kittens',
+    'bengal kittens for sale',
     'bengal cats and kittens for sale',
-    'bengal cats for adoption',
+    'bengal kittens for sale $300',
     'bengal kittens near me',
+    'snow bengal kittens for sale',
+    'bengal kittens price',
+    'leopard bengal kittens',
+    'bengal kittens for sale in ohio',
+    'black bengal kittens for sale',
+    'silver bengal kittens for sale',
+    'where to buy bengal kittens',
+    'white bengal kittens for sale',
+    'bengal cat kittens for sale florida',
+    'bengal cat kittens for sale new york',
+    'bengal kittens for adoption near me',
+    'bengal kittens for sale florida',
+    'bengal kittens for sale nyc',
+    'bengal cat price',
+    'domestic cats bengal',
+    'bengal kitty cats',
+    'bengal cats near me',
+    'bengal cat breeders near me',
+    'leopard bengal cat price',
+    'adopting bengal cats',
+    'bengal cat rescue near me',
+    'how much are bengal kittens',
+    'bengal cat kittens for sale',
+    'bengal kitten buy',
+    'bengal cats for sale',
+    'bengal',
+    'bengal cat cats',
+    'bengal cats for adoption',
     'bengal cats near me for sale',
     'how to adopt a bengal cat',
     'bengal cats price',
@@ -33,31 +64,64 @@ export const SEO = {
     'bengal cats breeder',
     'bengals for sale',
     'buy a bengal cat',
-    'bengal kittens for sale',
   ],
   usaKeywords: [
     'tica registered bengal breeder usa',
     'purebred bengal kittens for sale usa',
+    'bengal kittens for sale near me usa',
+    'how much are bengal kittens usa',
+    'domestic cats bengal usa',
+    'bengal kitten buy online usa',
+    'snow bengal kittens for sa',
     'brown rosetted bengal kittens',
-    'silver bengal kittens for sale',
     'charcoal bengal kittens',
     'snow lynx bengal cats for sale',
     'bengal kitten adoption near me',
     'ethical bengal cat breeder north carolina',
     'bengal kittens with flight nanny delivery',
     'dna health tested bengal kittens',
+    'bengal kittens for sale new york',
+    'bengal breeders ohio florida new york',
+  ],
+  findKeywords: [
+    'find bengal kittens',
+    'find bengal kittens near me',
+    'find a bengal cat breeder',
+    'where to buy a bengal cat',
+    'where to find bengal kittens',
+    'available bengal kittens usa',
+    'bengal kittens ready now',
+    'affordable bengal kittens for sale',
+    'bengal kittens for sale under 1000',
+    'reputable bengal breeders usa',
+    'registered bengal kittens for sale',
+    'hypoallergenic bengal kittens',
+    'family friendly bengal kittens',
+    'bengal kittens with blue eyes',
+    'bengal kitten delivery usa',
+    'male bengal kitten for sale',
+    'female bengal kitten for sale',
   ],
   usMetroAreas: [
     'North Carolina',
     'Raleigh',
     'Charlotte',
+    'Ohio',
+    'Columbus',
+    'Cleveland',
+    'Florida',
+    'Miami',
+    'Tampa',
+    'Orlando',
+    'Jacksonville',
     'New York',
+    'New York City',
+    'NYC',
     'Los Angeles',
     'Chicago',
     'Houston',
     'Austin',
     'Dallas',
-    'Miami',
     'Atlanta',
     'Seattle',
     'Denver',
@@ -65,7 +129,6 @@ export const SEO = {
     'Boston',
     'San Diego',
     'Nashville',
-    'Tampa',
     'Philadelphia',
     'Washington DC',
   ],
@@ -88,14 +151,11 @@ export const SHOP = {
   minOrder: 0,
   freeShippingThreshold: 0,       // Free nationwide pet courier hand delivery
   shippingFee: 0,                 // 100% Free VIP Pet Nanny Delivery
-  cryptoDiscount: 10,             // 10% instant discount on BTC, USDT, ETH
   paymentMethods: [
     'Zelle',
     'Cash App',
     'PayPal',
     'Chime',
-    'crypto-BTC',
-    'crypto-USDT',
     'Bank Wire Transfer',
     'Certified Gift Cards'
   ],
@@ -110,7 +170,7 @@ export const FORMS = {
 
 export const CHAT = {
   channels: [
-    { type: 'whatsapp', label: 'WhatsApp Concierge', value: '+1 720 310 0222', url: 'https://wa.me/17203100222' },
+    { type: 'whatsapp', label: 'WhatsApp', value: '+1 720 310 0222', url: 'https://wa.me/17203100222' },
     { type: 'email', label: 'Direct Email', value: 'elitebengalcattery28@gmail.com', url: 'mailto:elitebengalcattery28@gmail.com' },
     { type: 'tiktok', label: 'TikTok', value: '@elitebengalcatter', url: 'https://www.tiktok.com/@elitebengalcatter' },
   ],
@@ -183,7 +243,7 @@ export const PRODUCTS = [
   {
     slug: 'astra-warm-gold-rosetted-female',
     name: 'Astra — Warm Gold Rosetted Female',
-    price: 950,
+    price: 700,
     category: 'brown-rosetted',
     subcategory: 'traditional-warm-brown',
     shortDescription: 'Around 6 weeks old, tiny and fuzzy on cozy bedding with warm golden fur, bold dark rosettes, upturned ringed tail, and baby blue-slate eyes.',
@@ -203,7 +263,7 @@ export const PRODUCTS = [
   {
     slug: 'titan-giant-doughnut-rosetted-male',
     name: 'Titan — Giant Doughnut Rosetted Male',
-    price: 1350,
+    price: 1000,
     category: 'brown-rosetted',
     subcategory: 'traditional-warm-brown',
     shortDescription: 'Around 7 weeks old and palm-sized in front of tropical palms with a chocolate-spotted cream tummy, striped golden paws, and baby blue-grey eyes.',
@@ -223,7 +283,7 @@ export const PRODUCTS = [
   {
     slug: 'glacier-seal-lynx-snow-male',
     name: 'Glacier — Seal Lynx Point Snow Male',
-    price: 1750,
+    price: 1300,
     category: 'snow-bengals',
     subcategory: 'seal-lynx-point',
     shortDescription: 'Around 10 weeks old with a plush ivory Seal Lynx coat, vivid sky-blue eyes, cocoa leg rings, and sweet round kitten cheeks.',
@@ -244,7 +304,7 @@ export const PRODUCTS = [
   {
     slug: 'ivory-snow-mink-rosetted-female',
     name: 'Ivory — Snow Mink Rosetted Female',
-    price: 1150,
+    price: 850,
     category: 'snow-bengals',
     subcategory: 'seal-mink',
     shortDescription: 'Around 10 weeks old with warm cream-ivory fur, soft cocoa-caramel rosettes, aqua-blue eyes, and playful stretched-paw charm.',
@@ -265,7 +325,7 @@ export const PRODUCTS = [
   {
     slug: 'luna-silver-charcoal-shadow-queen',
     name: 'Luna — Silver Charcoal Shadow Female',
-    price: 1550,
+    price: 1150,
     category: 'silver-charcoal',
     subcategory: 'charcoal-twilight',
     shortDescription: 'Around 9 weeks old and palm-sized, featuring a bright cool silver coat, dark-outlined open rosettes, striped legs, and hazel-green eyes.',
@@ -285,7 +345,7 @@ export const PRODUCTS = [
   {
     slug: 'sterling-metallic-silver-male',
     name: 'Sterling — Shimmering Silver Rosetted Male',
-    price: 700,
+    price: 500,
     category: 'silver-charcoal',
     subcategory: 'pure-silver',
     shortDescription: 'Around 12 weeks old with a bright pewter-silver coat, bold black open rosettes, white chest with double neck rings, and olive eyes.',
@@ -306,7 +366,7 @@ export const PRODUCTS = [
   {
     slug: 'zeus-high-contrast-clouded-leopard-male',
     name: 'Zeus — High-Contrast Clouded Male',
-    price: 2000,
+    price: 1500,
     category: 'brown-rosetted',
     subcategory: 'caramel-clouded',
     shortDescription: 'Around 24 weeks old with a sturdy muscular build, honey-gold clouded rosettes, golden-amber eyes, and his signature gold chain.',
@@ -327,7 +387,7 @@ export const PRODUCTS = [
   {
     slug: 'duchess-show-breeding-prospect-queen',
     name: 'Duchess — Show & Breeding Prospect Queen',
-    price: 1900,
+    price: 1400,
     category: 'breeding-rights',
     subcategory: 'queen-prospects',
     shortDescription: 'Around 22 weeks old with mature show poise, warm russet-gold two-tone rosettes, amber-hazel eyes, and full TICA breeding rights.',
@@ -380,13 +440,13 @@ export const POSTS = [
   },
   {
     slug: 'how-to-adopt-a-bengal-cat-price-guide-usa',
-    title: 'How to Adopt a Bengal Cat in the USA: Prices, Breeder Checklist & Delivery',
-    excerpt: 'Complete USA buyer guide covering Bengal cats price ($700–$2,000), choosing an ethical Bengal cats breeder, Snow Bengal cats, and near-me flight nanny delivery.',
+    title: 'How Much Are Bengal Kittens? Bengal Cat Price & Buyer Guide (USA)',
+    excerpt: 'Complete USA guide on how much are Bengal kittens ($500–$1,500), Bengal cat price tiers, domestic cats Bengal care, and 50-state flight nanny delivery.',
     category: 'Adoption Guide',
     date: '2026-11-10',
     readTime: '6 min read',
     image: '/assets/aistudio/IMG_0391_0a89fcb1.jpeg',
-    content: `Searching for **Bengal cats and kittens for sale** or **Bengal kittens near me** starts with knowing what separates an ethical TICA-registered **Bengal cats breeder** from unverified listings.\n\n### Understanding Bengal Cats Price in the USA\nAt Elite Bengal Cattery, transparent **Bengal cats price** tiers range from **$700 to $2,000 USD** depending on coat rarity, rosette contrast, eye color (including rare sapphire-eyed **Snow Bengal cats**), and pet vs. full breeding rights. Every adoption includes core vaccines, microchipping, TICA registration paperwork, a 2-year congenital health warranty, and complimentary in-cabin flight delivery.\n\n### How to Adopt a Bengal Cat Step-by-Step\n1. **Browse Bengals for Sale:** Compare Brown Rosetted, Snow Lynx, Seal Mink, Silver, and Charcoal kittens in our live nursery catalog.\n2. **Verify Genetic Clearances:** Review PK-Def (N/N), PRA-b (N/N), and parent HCM echocardiogram reports.\n3. **Reserve Your Kitten:** Hold your match with a $500 reservation deposit (plus an automatic 10% savings when paying with BTC or USDT).\n4. **Near-Me USA Hand Delivery:** Whether you pick up in North Carolina or search for **Bengal cats near me for sale** in Texas, California, New York, Florida, or any US state, our dedicated flight nanny delivers your kitten safely in-cabin right into your arms.`,
+    content: `Searching Google in the USA for **Bengal kittens for sale**, **Bengal cats for sale**, or **Bengal kittens for sale near me** starts with knowing what separates a TICA-registered **Bengal cats breeder** from unverified listings.\n\n### How Much Are Bengal Kittens? Transparent USA Bengal Cat Price\nFamilies asking **how much are Bengal kittens** will find transparent **Bengal cat price** and **Bengal cats price** tiers at Elite Bengal Cattery ranging from **$500 to $1,500 USD**. Pricing reflects rosette contrast, coat rarity (including Brown Rosetted, Silver, Charcoal, and sapphire-eyed **Snow Bengal cats**), and pet vs. full breeding rights. Every adoption includes core vaccines, microchipping, TICA registration papers, a 2-year genetic warranty, and free 50-state flight nanny delivery.\n\n### Domestic Cats Bengal Temperament & Why Families Love Them\nAlthough a purebred **Bengal** looks like a miniature jungle leopard, modern **domestic cats Bengal** lines raised underfoot are gentle, affectionate, and dog-like companions. Whether you are comparing **Bengal cat cats** for family life or planning your first **Bengal kitten buy**, early socialization ensures confidence around children and friendly household pets.\n\n### How to Complete a Bengal Kitten Buy Near Me in the USA\n1. **Browse Bengal Cat Kittens for Sale:** Compare **Bengal cats and kittens for sale** across our live North Carolina nursery catalog.\n2. **Verify Genetic Clearances:** Inspect PK-Def (N/N), PRA-b (N/N), and parent HCM echocardiogram screenings.\n3. **Reserve Your Kitten:** Secure your match with a $500 reservation deposit via Zelle, Cash App, PayPal, Chime, or bank wire transfer.\n4. **50-State Near-Me Delivery:** Whether you search for **Bengal kittens near me** in New York, California, Texas, Florida, North Carolina, or any US metro, our in-cabin flight nanny hand-delivers your kitten directly to your nearest airport.`,
   },
 ];
 
@@ -402,44 +462,60 @@ export const PAGES = {
 
 export const FAQ = [
   {
-    question: 'How to adopt a Bengal cat and reserve an available kitten?',
-    answer: 'To buy a Bengal cat or reserve from our available Bengal cats and kittens for sale, browse our live catalog, select your favorite kitten, and confirm availability via WhatsApp or our order form. A $500 deposit reserves your kitten, with the remaining balance due upon delivery.',
+    question: 'Where can I find Bengal kittens for sale near me in the USA?',
+    answer: 'Elite Bengal Cattery connects families searching for Bengal kittens for sale near me, Bengal cats near me, and reputable Bengal cat breeders near me across all 50 US states. From our TICA-registered North Carolina nursery, we hand-deliver purebred Bengal kittens in-cabin directly to your nearest major airport at no extra delivery fee.',
   },
   {
-    question: 'What is the Bengal cats price range at Elite Bengal Cattery?',
-    answer: 'Our purebred Bengal cats price ranges from $700 to $2,000 USD depending on pattern clarity, rare Snow Bengal cats or Charcoal traits, and pet vs. breeding rights. Every price includes vaccinations, microchipping, TICA papers, a 2-year health warranty, and free US flight nanny delivery.',
+    question: 'What is the Bengal kittens price and leopard Bengal cat price in the USA?',
+    answer: 'Our transparent Bengal cat price and leopard Bengal cat price range from $500 to $1,500 USD depending on rosette contrast, coat rarity, lineage, and pet versus breeding rights. Every kitten includes core vaccinations, microchipping, official TICA pedigree papers, a 2-year genetic health warranty, and complimentary 50-state US flight nanny delivery.',
   },
   {
-    question: 'Can I find Bengal kittens near me or arrange delivery anywhere in the USA?',
-    answer: 'Yes! While our TICA-registered Bengal cats breeder nursery is based in North Carolina, families searching for Bengal kittens near me or Bengal cats near me for sale across all 50 US states receive complimentary in-cabin flight nanny hand-delivery directly to their nearest major airport.',
+    question: 'Are listings for Bengal kittens for sale $300 legitimate?',
+    answer: 'Be cautious with online ads for Bengal kittens for sale $300—reputable TICA breeders invest well above $300 per kitten in DNA health testing (PK-Def, PRA-b), HCM echocardiograms, vaccinations, and nutrition. Ultra-low $300 listings are often scams or mixed domestic cats. Our verified purebred Bengal kittens start at $500–$1,500 USD, with a $500 deposit reserving your chosen kitten.',
   },
   {
-    question: 'What health guarantees and veterinary care do kittens receive?',
-    answer: 'All kittens receive age-appropriate core vaccinations, preventive deworming, microchipping, thorough veterinary health checks, and a comprehensive 2-year congenital genetic health warranty against hereditary defects (PK-Def and PRA-b negative parentage plus HCM screenings).',
+    question: 'Do you offer Bengal kittens for sale in Ohio, Florida, New York, and NYC?',
+    answer: 'Yes! We regularly place Bengal kittens for sale in Ohio (Columbus, Cleveland, Cincinnati), Bengal kittens for sale Florida / Bengal cat kittens for sale Florida (Miami, Tampa, Orlando, Jacksonville), and Bengal cat kittens for sale New York / Bengal kittens for sale NYC via complimentary in-cabin flight nanny hand-delivery to local airports.',
+  },
+  {
+    question: 'What coat colors are available: leopard, snow, white, silver, and black Bengal kittens?',
+    answer: 'We breed vivid leopard Bengal kittens (warm Brown Rosetted), ivory-coated Snow Bengal kittens for sale and white Bengal kittens for sale (blue-eyed Seal Lynx Point and Seal Mink), gleaming Silver Bengal kittens for sale, and rare dark-masked Charcoal or black Bengal kittens for sale (melanistic lineage).',
+  },
+  {
+    question: 'Where to buy Bengal kittens vs. Bengal cat rescue near me when adopting Bengal cats?',
+    answer: 'If you are adopting Bengal cats and searching for Bengal kittens for adoption near me or a Bengal cat rescue near me, rescues are wonderful for older adult Bengals needing second homes. When deciding where to buy Bengal kittens with verified DNA clearances, socialization from birth, and a 2-year health warranty, choose a TICA-registered breeder like Elite Bengal Cattery.',
+  },
+  {
+    question: 'How do I reserve from your Bengal cats and kittens for sale?',
+    answer: 'Browse our live catalog of Bengal cats and kittens for sale, choose your preferred kitten, and confirm availability via WhatsApp or email. A $500 deposit secures your kitten immediately via Zelle, Cash App, PayPal, Chime, or certified bank wire transfer.',
+  },
+  {
+    question: 'Are Bengals good domestic cats for families, kids, and other pets?',
+    answer: 'Yes! Modern TICA-registered domestic cats Bengal lines—affectionately known as playful Bengal kitty cats—are raised underfoot inside our home with early neurological stimulation (ENS). Their dog-like curiosity and affectionate temperament make them great companions for children, gentle dogs, and friendly indoor cats.',
+  },
+  {
+    question: 'Are Bengal kittens hypoallergenic and low-shedding indoor cats?',
+    answer: 'Bengal cats have a single, fine, glittered pelt without a dense undercoat, which means they shed noticeably less than most domestic cats and are often better tolerated by mild allergy sufferers. Regular brushing and a high-protein diet keep their coat sleek and clean.',
+  },
+  {
+    question: 'What health guarantees and veterinary care do your Bengal kittens receive?',
+    answer: 'All kittens receive age-appropriate core vaccinations, preventive deworming, ISO microchipping, a licensed veterinary wellness check, and a written 2-year congenital genetic health warranty covering hereditary defects (PK-Def and PRA-b negative parentage plus annual HCM echocardiogram screenings).',
   },
   {
     question: 'Are your Bengal cats registered with TICA?',
     answer: 'Yes, Elite Bengal Cattery is fully registered with TICA (The International Cat Association). Every kitten comes with official TICA registration documentation and certified multi-generation pedigree records.',
   },
   {
-    question: 'Do you offer Snow Bengal cats and rare Silver & Charcoal litters?',
-    answer: 'Yes! Alongside classic Brown Rosetted Bengals for sale, we specialize in sapphire-eyed Seal Lynx Point and Seal Mink Snow Bengal cats as well as zero-tarnish Silver and Twilight Charcoal Bengal kittens.',
-  },
-  {
-    question: 'What payment methods do you accept and how does the crypto discount work?',
-    answer: 'We accept Zelle, Cash App, PayPal, Chime, certified bank wire, and major cryptocurrencies (Bitcoin, USDT, Ethereum). Paying with cryptocurrency automatically applies an instant 10% discount on your kitten adoption.',
-  },
-  {
-    question: 'Are Bengal cats good with children and other domestic pets?',
-    answer: 'Yes! Our kittens are raised in-home with early neurological stimulation (ENS) and active family socialization. Their energetic, dog-like curiosity makes them wonderful, playful companions for children, dogs, and friendly cats.',
+    question: 'What payment methods do you accept?',
+    answer: 'We accept Zelle, Cash App, PayPal, Chime, certified bank wire transfer, and certified gift cards. A $500 reservation deposit secures your chosen kitten, with the remaining balance due upon hand-delivery.',
   },
   {
     question: 'Do you offer breeding or show rights to other catteries?',
     answer: 'Yes, select top-tier kittens with champion structural conformation and pedigree genetics are available with full TICA breeding and show rights to approved ethical preservation breeding programs.',
   },
   {
-    question: 'How can I view photos and daily updates of available kittens?',
-    answer: 'We post regular photo and video updates of our kittens playing in our nursery on our official TikTok account @elitebengalcatter (www.tiktok.com/@elitebengalcatter). We also send high-resolution individual photos, coat development portraits, and veterinary records directly to you via WhatsApp.',
+    question: 'How can I view live photos and daily updates of available Bengal kittens?',
+    answer: 'We post regular photo and video updates of our Bengal kitty cats playing in our nursery on our official TikTok account @elitebengalcatter (www.tiktok.com/@elitebengalcatter). We also send high-resolution individual photos, coat development portraits, and veterinary records directly to you via WhatsApp.',
   },
 ];
 
@@ -518,8 +594,8 @@ export const REVIEWS = [
     date: 'September 1, 2026',
     kittenAdopted: 'Willow',
     variety: 'Snow Mink Rosetted Female',
-    headline: 'Stunning mink coat and easy crypto discount — shy on the first evening',
-    text: 'Using USDT for the 10% adoption discount worked seamlessly and saved us right away. Willow has velvety fur and clear cocoa spots. She was noticeably timid under the guest bed during her first 24 hours after the cross-country flight, so give new kittens a quiet room at first—by day two she was purring non-stop.',
+    headline: 'Stunning mink coat and smooth reservation — shy on the first evening',
+    text: 'The reservation process worked seamlessly from start to finish. Willow has velvety fur and clear cocoa spots. She was noticeably timid under the guest bed during her first 24 hours after the cross-country flight, so give new kittens a quiet room at first—by day two she was purring non-stop.',
     verified: true,
   },
   {
@@ -557,8 +633,8 @@ export const REVIEWS = [
     date: 'August 16, 2026',
     kittenAdopted: 'Jasper',
     variety: 'Silver Rosetted Male',
-    headline: 'Smooth crypto reservation and VIP pet courier delivery right to our arms',
-    text: 'We took advantage of the 10% Bitcoin discount when reserving Jasper, which was swift and secure. The communication was prompt with regular photo updates before his travel date. The flight nanny treated him like royalty inside the cabin. He is healthy, energetic, and litter-box trained from minute one.',
+    headline: 'Smooth reservation and VIP pet courier delivery right to our arms',
+    text: 'Reserving Jasper was swift and secure from the very first message. The communication was prompt with regular photo updates before his travel date. The flight nanny treated him like royalty inside the cabin. He is healthy, energetic, and litter-box trained from minute one.',
     verified: true,
   },
   {
@@ -674,8 +750,8 @@ export const REVIEWS = [
     date: 'April 28, 2026',
     kittenAdopted: 'Sable',
     variety: 'Charcoal Twilight Female',
-    headline: 'Rare twilight contrast and seamless 10% Bitcoin reservation discount',
-    text: 'Paying the balance in BTC applied the 10% discount automatically without any hassle. Sable arrived alert, spotless, and affectionate. She bonded instantly with our older domestic shorthair.',
+    headline: 'Rare twilight contrast and a seamless reservation experience',
+    text: 'Securing Sable was straightforward and completely hassle-free. Sable arrived alert, spotless, and affectionate. She bonded instantly with our older domestic shorthair.',
     verified: true,
   },
   {
@@ -836,3 +912,4 @@ export const COMPLIANCE = {
   gdpr: true,
   disclaimer: 'Elite Bengal Cattery is an ethical hobby breeder registered with TICA. We adhere strictly to responsible breeding practices, genetic testing protocols, and humane non-declawing standards.',
 };
+

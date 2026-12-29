@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { Playfair_Display, Plus_Jakarta_Sans } from 'next/font/google';
 import './globals.css';
 import { SITE, SEO } from '@/src/config/site.js';
 import AnnouncementBar from '@/components/AnnouncementBar';
@@ -8,15 +9,29 @@ import CartDrawer from '@/components/CartDrawer';
 import ChatHub from '@/components/ChatHub';
 import { CartProvider } from '@/components/CartContext';
 
+const playfairDisplay = Playfair_Display({
+  subsets: ['latin'],
+  weight: ['500', '600', '700'],
+  variable: '--font-display',
+  display: 'swap',
+});
+
+const plusJakartaSans = Plus_Jakarta_Sans({
+  subsets: ['latin'],
+  weight: ['400', '500', '600', '700'],
+  variable: '--font-body',
+  display: 'swap',
+});
+
 export const metadata: Metadata = {
   metadataBase: new URL(`https://${SITE.domain}`),
   title: {
-    default: 'Bengal Cats and Kittens for Sale | Elite Bengal Cattery',
+    default: 'Bengal Kittens for Sale Near Me | Elite Bengal Cattery',
     template: `%s | ${SITE.name}`,
   },
   description:
-    'Buy purebred Bengal cats and kittens for sale from a TICA-registered USA Bengal cats breeder. Snow Bengal cats, $700–$2,000 prices & US delivery.',
-  keywords: [...SEO.primaryKeywords, ...SEO.usaKeywords],
+    'Find Bengal kittens for sale near me ($500–$1,500). Purebred leopard, snow, silver & black Bengal kittens with free delivery to OH, FL, NY & all USA.',
+  keywords: [...SEO.primaryKeywords, ...SEO.usaKeywords, ...SEO.findKeywords],
   authors: [{ name: SITE.name, url: `https://${SITE.domain}/` }],
   creator: SITE.name,
   publisher: SITE.name,
@@ -24,24 +39,24 @@ export const metadata: Metadata = {
     type: 'website',
     locale: 'en_US',
     siteName: SITE.name,
-    title: 'Bengal Cats and Kittens for Sale | Elite Bengal Cattery',
+    title: 'Bengal Kittens for Sale Near Me | Elite Bengal Cattery',
     description:
-      'Explore purebred Bengals for sale & Bengal cats for adoption ($700–$2,000). TICA Bengal cats breeder offering Snow Bengal cats & US near-me delivery.',
+      'Find Bengal kittens for sale near me ($500–$1,500). Purebred leopard, snow, silver & black Bengal kittens with free delivery to OH, FL, NY & all USA.',
     url: `https://${SITE.domain}/`,
     images: [
       {
         url: '/images/bengal_hero_kittens.jpg',
         width: 1200,
         height: 800,
-        alt: 'Elite Bengal Cats and Kittens for Sale with Vivid Rosettes',
+        alt: 'Bengal Kittens for Sale Near Me — Purebred Leopard, Snow, White & Silver Bengal Cats',
       },
     ],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Bengal Cats and Kittens for Sale | Elite Bengal Cattery',
+    title: 'Bengal Kittens for Sale Near Me | Elite Bengal Cattery',
     description:
-      'Buy a Bengal cat from a trusted USA Bengal cats breeder. Snow Bengal cats, Brown Rosetted & Silver kittens ($700–$2,000) with US flight delivery.',
+      'Compare Bengal kittens price ($500–$1,500) & leopard Bengal cat price. Free delivery to Ohio, Florida, New York, NYC & all 50 US states.',
     images: ['/images/bengal_hero_kittens.jpg'],
   },
   alternates: {
@@ -84,12 +99,16 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang={SITE.locale} suppressHydrationWarning>
+    <html
+      lang={SITE.locale}
+      className={`${playfairDisplay.variable} ${plusJakartaSans.variable}`}
+      suppressHydrationWarning
+    >
       <head>
         <meta name="viewport" content="width=device-width, initial-scale=1" />
         <script src="/js/webmcp.js" defer></script>
       </head>
-      <body className="bg-[#FAF7F2] text-[#1E1B18] min-h-screen flex flex-col antialiased">
+      <body className="bg-[#F4F7F9] text-[#182026] font-sans min-h-screen flex flex-col antialiased">
         <CartProvider>
           <AnnouncementBar />
           <Nav />
